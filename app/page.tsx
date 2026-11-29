@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search, Type, Code2, Calculator, ShieldCheck, Zap, FileText, Image as ImageIcon, LockKeyhole, Menu, X, Copy, Check, Sparkles, Globe2, Heart } from "lucide-react";
 
 type Tool = { name:string; description:string; category:string; icon:typeof Type; tag?:string };
-const tools:Tool[] = [
+const tools = [
  {name:"Word Counter",description:"Count words, characters, sentences and reading time.",category:"Text",icon:Type,tag:"Popular"},
  {name:"Case Converter",description:"Convert text to UPPERCASE, lowercase, Title Case and more.",category:"Text",icon:Type},
  {name:"Remove Line Breaks",description:"Clean copied text by removing unwanted line breaks.",category:"Text",icon:FileText},
@@ -106,7 +106,7 @@ const tools:Tool[] = [
  {name:"Random Team Generator",description:"Shuffle a list of names into a chosen number of balanced teams.",category:"Everyday",icon:Type},
  {name:"Coin Flip",description:"Flip a cryptographically random virtual coin.",category:"Everyday",icon:Zap},
  {name:"Dice Roller",description:"Roll one or more virtual dice with a chosen number of sides.",category:"Everyday",icon:Zap}
-];
+] satisfies Tool[];
 const categories=["All tools","Text","Developer","Calculator","Security","Everyday"];
 function secureRandomInt(min:number,max:number){const range=max-min+1;const limit=Math.floor(0x100000000/range)*range;const values=new Uint32Array(1);let value=0;do{crypto.getRandomValues(values);value=values[0]}while(value>=limit);return min+(value%range)}
 function parseCalendarDate(value:string){const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());if(!match)return null;const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);const date=new Date(Date.UTC(year,month-1,day));return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day?date:null}
