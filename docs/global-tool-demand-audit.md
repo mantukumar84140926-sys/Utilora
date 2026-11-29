@@ -26,6 +26,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Image Resizer** replaces Duplicate Word Remover. It uses the Canvas API to resize JPG, PNG and WebP images locally, preserves aspect ratio, validates target dimensions and output size, and offers a downloadable result; no image upload to a server.
 - **Scientific Calculator** replaces Roman Numeral Converter. It evaluates expressions locally with arithmetic, powers, roots, trigonometry, logarithms, factorials and parentheses; trigonometric functions use radians.
 - **Currency Converter** replaces Sales Commission Calculator. It fetches a selected currency pair from the free Frankfurter v2 reference-rate API (no key), converts the entered amount locally, and displays the rate date. Rates are reference values, not live trading or cash-exchange quotes.
+- **My IP Address** replaces CSV Column Extractor. It retrieves the visitor's public IP from ipify only after the visitor clicks the lookup button; the page discloses that ipify necessarily sees the IP address.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
@@ -41,12 +42,11 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 12. JPG to PNG
 13. HEIC to JPG
 14. Remove Image Background
-15. My IP Address
-16. Typing Speed Test
-17. Image to PDF
-18. Excel to PDF
-19. PPT to PDF
-20. WebP to JPG
+15. Typing Speed Test
+16. Image to PDF
+17. Excel to PDF
+18. PPT to PDF
+19. WebP to JPG
 
 ### Tier 2: strong supporting intent
 26. Barcode Generator
