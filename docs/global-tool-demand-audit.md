@@ -31,6 +31,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **QR Code Generator** replaces HTML Entity Encoder. It uses the `qrcode` package to generate downloadable PNG QR codes locally in the browser, with size and error-correction controls; no QR content is sent to a third party.
 - **Wi-Fi QR Code Generator** replaces Remove Duplicate Lines. It encodes SSID, security type, password and hidden-network setting into a standard Wi-Fi QR code locally; it warns users to share the code only with trusted people.
 - **Merge PDF** replaces CSV to JSON Converter, and **Split PDF** replaces JSON to CSV Converter. Both use `pdf-lib` to process PDF files locally, enforce file-size/count limits, and provide downloadable output without uploading documents.
+- **JPG to PDF** replaces Email Extractor. It embeds multiple JPG or PNG images into A4 PDF pages with `pdf-lib`, preserving aspect ratio and enforcing file-count and size limits; processing stays in the browser.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
