@@ -30,7 +30,7 @@ const directHandlers = new Set(
 );
 const helperHandlers = new Set([
   ...[...execution.matchAll(/name==="([^"]+)"/g)].map((match) => match[1]),
-  ...[...execution.matchAll(/"([^"]+)":\\{/g)].map((match) => match[1]),
+  ...[...execution.matchAll(/"([^"]+)":\{/g)].map((match) => match[1]),
 ]);
 const componentHandlers = new Set(
   [...workspace.matchAll(/active==="([^"]+)"/g)].map((match) => match[1]),
