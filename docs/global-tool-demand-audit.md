@@ -8,7 +8,7 @@ Do not deploy this audit branch. It is a planning and quality gate only.
 
 ## Evidence and limitations
 
-- Toolseq's public keyword catalogue (accessed 29 November 2026) estimates monthly searches for broad utility queries: QR Code Generator ~50M, Password Generator ~20M, Compress PDF ~7.5M, Merge PDF ~6.8M, JPG to PDF ~6.2M, Currency Converter ~5.9M, Text to Speech ~5.0M, Online Timer ~4.5M, Word Counter ~4.4M, Word to PDF ~4.1M, Compress Image ~3.8M, Online Stopwatch ~2.4M, and Typing Test ~1.8M. These are third-party estimates, not verified Google Keyword Planner figures. Source: https://toolseq.com/k.
+- Toolseq's public keyword catalogue (accessed 29 November 2026) estimates monthly searches for broad utility queries: QR Code Generator ~50M, Password Generator ~20M, Compress PDF ~7.5M, Merge PDF ~6.8M, JPG to PDF ~6.2M, Currency Converter ~5.9M, Text to Speech ~5.0M, Online Timer ~4.5M, Word Counter ~4.4M, Word to PDF ~4.1M, Compress Image ~3.8M, Online Stopwatch ~2.4M, and Typing Test ~1.8M. These are third-party estimates, not verified Google Keyword Planner figures. Source: https://toolseq.com/k. Currency API documentation: https://frankfurter.dev/.
 - A 2026 report describing 35,235 sessions and 70,830 pageviews across 143 countries found PDF operations were 36.2% of tool page views and image operations 32.9%; image compression, PDF compression, and image resizing were the most-used individual tasks in its sample. This is one site's dataset, not a universal market share.
 - Search demand varies by country, language, season, and keyword. Before SEO prioritization, validate target-country demand with Search Console/Keyword Planner data where available.
 
@@ -25,6 +25,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Image Compressor** replaces Sentence Counter. It uses the Canvas API to compress JPG, PNG and WebP images to WebP locally in the browser, with a quality control, 20 MB upload-size limit, 40-megapixel guard and downloadable result; no image upload to a server.
 - **Image Resizer** replaces Duplicate Word Remover. It uses the Canvas API to resize JPG, PNG and WebP images locally, preserves aspect ratio, validates target dimensions and output size, and offers a downloadable result; no image upload to a server.
 - **Scientific Calculator** replaces Roman Numeral Converter. It evaluates expressions locally with arithmetic, powers, roots, trigonometry, logarithms, factorials and parentheses; trigonometric functions use radians.
+- **Currency Converter** replaces Sales Commission Calculator. It fetches a selected currency pair from the free Frankfurter v2 reference-rate API (no key), converts the entered amount locally, and displays the rate date. Rates are reference values, not live trading or cash-exchange quotes.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
@@ -40,13 +41,12 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 12. JPG to PNG
 13. HEIC to JPG
 14. Remove Image Background
-15. Currency Converter
-16. My IP Address
-17. Typing Speed Test
-18. Image to PDF
-19. Excel to PDF
-20. PPT to PDF
-21. WebP to JPG
+15. My IP Address
+16. Typing Speed Test
+17. Image to PDF
+18. Excel to PDF
+19. PPT to PDF
+20. WebP to JPG
 
 ### Tier 2: strong supporting intent
 26. Barcode Generator
