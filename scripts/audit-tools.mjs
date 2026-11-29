@@ -22,8 +22,21 @@ const homeEnd = homepage.indexOf('  <section id="about"', homeStart);
 const workspace = homepage.slice(homeStart, homeEnd < 0 ? undefined : homeEnd);
 const executionStart = homepage.indexOf("function runAdditionalTool");
 const execution = homepage.slice(executionStart, homeStart);
+const outputStart = homepage.indexOf("const output=useMemo", homeStart);
+const outputEnd = homepage.indexOf("const openTool=", outputStart);
+const outputLogic = homepage.slice(outputStart, outputEnd < 0 ? undefined : outputEnd);
+const directHandlers = new Set(
+  [...outputLogic.matchAll(/case"([^"]+)"/g)].map((match) => match[1]),
+);
+const helperHandlers = new Set([
+  ...[...execution.matchAll(/name==="([^"]+)"/g)].map((match) => match[1]),
+  ...[...execution.matchAll(/"([^"]+)":\\{/g)].map((match) => match[1]),
+]);
+const componentHandlers = new Set(
+  [...workspace.matchAll(/active==="([^"]+)"/g)].map((match) => match[1]),
+);
 const missingHandlers = homepageNames.filter(
-  (name) => !execution.includes(`"${name}"`) && !workspace.includes(`"${name}"`),
+  (name) => !directHandlers.has(name) && !helperHandlers.has(name) && !componentHandlers.has(name),
 );
 
 const errors = [];
