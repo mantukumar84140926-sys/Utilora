@@ -29,6 +29,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **My IP Address** replaces CSV Column Extractor. It retrieves the visitor's public IP from ipify only after the visitor clicks the lookup button; the page discloses that ipify necessarily sees the IP address.
 - **Typing Speed Test** replaces Text Reverser. It runs a 60-second in-browser typing test and calculates words per minute and character accuracy locally.
 - **QR Code Generator** replaces HTML Entity Encoder. It uses the `qrcode` package to generate downloadable PNG QR codes locally in the browser, with size and error-correction controls; no QR content is sent to a third party.
+- **Wi-Fi QR Code Generator** replaces Remove Duplicate Lines. It encodes SSID, security type, password and hidden-network setting into a standard Wi-Fi QR code locally; it warns users to share the code only with trusted people.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
@@ -51,9 +52,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 
 ### Tier 2: strong supporting intent
 26. Barcode Generator
-27. Wi-Fi QR Code Generator
-28. Password Strength Checker
-29. Random Password Generator (retain current Password Generator if it supports options)
+27. Password Strength Checker
+28. Random Password Generator (retain current Password Generator if it supports options)
 30. Character Counter (retain only if distinct from Word Counter)
 31. PDF Page Extractor
 32. Rotate PDF
