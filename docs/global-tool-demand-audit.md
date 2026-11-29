@@ -22,7 +22,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. Available voices depend on the user's operating system/browser.
 - **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 - **Online Stopwatch** replaces Paragraph Counter. It tracks elapsed time in the browser with Start, Pause, and Reset controls and requires no backend.
-- **Image Compressor** replaces Sentence Counter. It uses the Canvas API to compress JPG, PNG and WebP images to WebP locally in the browser, with a quality control, 20 MB limit and downloadable result; no image upload or server dependency.
+- **Image Compressor** replaces Sentence Counter. It uses the Canvas API to compress JPG, PNG and WebP images to WebP locally in the browser, with a quality control, 20 MB upload-size limit, 40-megapixel guard and downloadable result; no image upload to a server.
+- **Image Resizer** replaces Duplicate Word Remover. It uses the Canvas API to resize JPG, PNG and WebP images locally, preserves aspect ratio, validates target dimensions, and offers a downloadable result; no image upload to a server.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
