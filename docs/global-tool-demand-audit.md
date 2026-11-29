@@ -1,0 +1,104 @@
+# UTILORA: Global tool-demand audit (November 2026)
+
+## Decision
+
+The existing 100-tool catalogue is not yet a strong global-demand catalogue. It over-weights narrow text transformations and developer utilities, and it misses several major search-intent clusters: PDF workflows, image conversion/compression, QR codes, password generation, timers, and common file conversions.
+
+Do not deploy this audit branch. It is a planning and quality gate only.
+
+## Evidence and limitations
+
+- Toolseq's public keyword catalogue lists estimated monthly searches for broad utility queries. Its estimates put QR Code Generator (~50M), Password Generator (~20M), Compress PDF (~7.5M), Merge PDF (~6.8M), JPG to PDF (~6.2M), Currency Converter (~5.9M), Remove Background (~5.4M), Text to Speech (~5.0M), Scientific Calculator (~5.0M), PDF to Word (~4.9M), PDF to JPG (~4.5M), Word Counter (~4.4M), Word to PDF (~4.1M), Image Compressor (~3.8M), BMI (~3.7M), Percentage (~3.3M), Split PDF (~3.2M), My IP (~3.0M), Resize Image (~2.9M), Age (~2.6M), Unit Converter (~2.5M), HEIC to JPG (~2.1M), Excel to PDF (~2.1M), and Typing Test (~1.8M). These are third-party estimates, not verified Google Keyword Planner figures.
+- A 2026 report describing 35,235 sessions and 70,830 pageviews across 143 countries found PDF operations were 36.2% of tool page views and image operations 32.9%; image compression, PDF compression, and image resizing were the most-used individual tasks in its sample. This is one site's dataset, not a universal market share.
+- Search demand varies by country, language, season, and keyword. Before SEO prioritization, validate target-country demand with Search Console/Keyword Planner data where available.
+
+## Current catalogue diagnosis
+
+The current 100 includes many overlapping low-intent variants: separate sentence/paragraph/line/character counters; multiple text reversal/duplicate/whitespace/list operations; several number theory calculators; multiple date utilities; and several developer-only validators. These are useful niche utilities, but too many occupy the catalogue relative to missing mainstream file and image tasks.
+
+## Priority additions to evaluate
+
+### Tier 1: broad global intent
+1. QR Code Generator
+2. Compress PDF
+3. Merge PDF
+4. JPG to PDF
+5. PDF to Word
+6. PDF to JPG
+7. Word to PDF
+8. Split PDF
+9. Image Compressor
+10. Image Resizer
+11. PNG to JPG
+12. JPG to PNG
+13. HEIC to JPG
+14. Remove Image Background
+15. Currency Converter
+16. Scientific Calculator
+17. Online Timer
+18. Online Stopwatch
+19. Text to Speech
+20. My IP Address
+21. Typing Speed Test
+22. Image to PDF
+23. Excel to PDF
+24. PPT to PDF
+25. WebP to JPG
+
+### Tier 2: strong supporting intent
+26. Barcode Generator
+27. Wi-Fi QR Code Generator
+28. Password Strength Checker
+29. Random Password Generator (retain current Password Generator if it supports options)
+30. Character Counter (retain only if distinct from Word Counter)
+31. PDF Page Extractor
+32. Rotate PDF
+33. Crop Image
+34. Image Format Converter
+35. JPG to WebP
+36. PNG to WebP
+37. Inches to CM
+38. KG to LBS
+39. Miles to KM
+40. Time Zone Converter (retain)
+41. Tip Calculator (retain)
+42. Discount Calculator (retain)
+43. GST Calculator (retain for India; localize tax language)
+44. Salary to Hourly Calculator
+45. Invoice Generator
+46. Random Name Picker
+47. Color Picker
+48. JSON Validator (merge with JSON Formatter if same feature)
+49. HTML Formatter (merge with code formatter only if real feature)
+50. URL Shortener (only if backed by a reliable service and abuse controls)
+
+## Candidate consolidation / replacement pool
+
+Do not delete tools solely because a keyword estimate is lower. First consolidate overlapping tools and keep a balanced mix. Candidates to merge or replace when a genuinely working replacement is ready:
+- Sentence Counter, Paragraph Counter, Line Counter, Character Frequency Counter → consolidate into a comprehensive Text Analyzer; keep Word Counter as its own landing page.
+- Text Reverser, Duplicate Word Remover, Remove Duplicate Lines, Sort Lines, Whitespace Cleaner → retain only the most useful distinct list/text cleaners.
+- Average Calculator, Simple Interest Calculator, Factorial Calculator, Prime Number Checker, GCD/LCM, Roman Numeral Converter → reduce niche math utilities to leave room for mainstream scientific calculator and finance tools.
+- IPv4/IPv6 validators, MAC formatter, Cron validator, binary/hex text tools → keep a smaller developer section rather than letting it dominate the global catalogue.
+- Several date helpers overlap; keep Age Calculator, Date Difference, Countdown, and Time Zone Converter, then use remaining slots for higher-demand tasks.
+
+## Functional and privacy gate
+
+A tool is not counted as complete merely because its card and SEO page exist. Each must:
+- perform the advertised operation end-to-end with valid and invalid input handling;
+- work on mobile and keyboard;
+- avoid fake/demo output and broken download buttons;
+- explain file limits and whether processing is local or uploaded;
+- avoid claiming local/private processing if data is sent to a server;
+- have a unique, useful page title, description, examples, and instructions;
+- be tested in production build before merge.
+
+PDF/image tasks require actual file-processing implementations and tests. Do not publish placeholder cards for them. For file handling, prefer client-side processing where feasible to protect privacy and keep infrastructure costs low.
+
+## Next implementation sequence
+
+1. Complete a feature-by-feature audit of all existing 100 tools and map each to its actual handler.
+2. Select the final 100 using demand, distinctness, global applicability, implementation feasibility, and SEO intent.
+3. Implement high-demand PDF/image/QR tools with suitable client-side libraries and update the lockfile.
+4. Add dedicated tool pages, metadata, examples, sitemap entries, and internal links.
+5. Run typecheck, lint, production build, and manual functional tests.
+6. Only after approval, merge and deploy. Deployment is currently paused by the owner.
