@@ -19,7 +19,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 ## Priority additions to evaluate
 
 ### Implemented on the audit branch
-- **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. It is a real local browser feature; available voices depend on the user's operating system/browser.
+- **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. Available voices depend on the user's operating system/browser.
+- **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
