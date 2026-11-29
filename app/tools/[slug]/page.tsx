@@ -129,6 +129,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!tool) notFound();
 
   const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
+  const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : "${privacyAnswer}";
   const siteUrl = "https://utilora-ten.vercel.app";
   const schema = [{
     "@context": "https://schema.org",
