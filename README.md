@@ -6,7 +6,7 @@ Free, browser-first online tools for everyday work.
 
 ## Current milestone
 
-Utilora currently includes **66 browser-based tools** across Text, Developer, Calculator and Security categories. Each tool has a dedicated guide page with unique metadata, usage steps, examples, FAQ content and structured data.
+Utilora currently includes **100 browser-based tools** across Text, Developer, Calculator, Security and Everyday categories. Each tool has a dedicated guide page with unique metadata, usage steps, examples, FAQ content and structured data.
 
 ## Stack
 - Next.js App Router + TypeScript
@@ -46,6 +46,6 @@ npm run build
 - Related-tool internal links
 
 ## Roadmap
-Grow from 66 to 100, then 500+ tools while testing every new utility and keeping pages useful and distinct. AdSense approval is not guaranteed; content quality, site policies and eligibility must be reviewed before applying.
+Grow from 100 to 500+ tools while testing every new utility and keeping pages useful and distinct. AdSense approval is not guaranteed; content quality, site policies and eligibility must be reviewed before applying.
 
 Utilora is an independent project. The repository name remains IdeaBridge for now.
