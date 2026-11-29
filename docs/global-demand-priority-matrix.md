@@ -20,7 +20,7 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 | Text to Speech | ~5.0M | Implemented in draft | Keep; browser voice availability varies |
 | Scientific Calculator | ~5.0M | Implemented in draft | Keep; radians and supported functions documented |
 | PDF to Word | ~4.9M | Gap | High priority; must preserve layout enough to be useful |
-| PDF to JPG | ~4.5M | Gap | High priority; use a browser PDF renderer and test memory limits |
+| PDF to JPG | ~4.5M | Implemented in draft | PDF.js renders selected pages locally to separate JPG/PNG downloads; limited to 20 MB and 20 pages |
 | Online Timer | ~4.5M | Implemented in draft | Keep |
 | Word Counter | ~4.4M | Existing | Keep |
 | Word to PDF | ~4.1M | Gap | High priority; avoid pretending HTML print output is a faithful DOCX converter |
