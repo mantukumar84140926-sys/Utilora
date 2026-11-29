@@ -2,7 +2,7 @@
 
 ## Decision
 
-The existing 100-tool catalogue is not yet a strong global-demand catalogue. It over-weights narrow text transformations and developer utilities, and it misses several major search-intent clusters: PDF workflows, image conversion/compression, QR codes, password generation, timers, and common file conversions.
+The existing 100-tool catalogue is not yet a strong global-demand catalogue. It over-weights narrow text transformations and developer utilities, and it misses several major search-intent clusters: PDF workflows, image conversion, QR codes, password generation, timers, and common file conversions.
 
 Do not deploy this audit branch. It is a planning and quality gate only.
 
@@ -22,6 +22,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. Available voices depend on the user's operating system/browser.
 - **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 - **Online Stopwatch** replaces Paragraph Counter. It tracks elapsed time in the browser with Start, Pause, and Reset controls and requires no backend.
+- **Image Compressor** replaces Sentence Counter. It uses the Canvas API to compress JPG, PNG and WebP images to WebP locally in the browser, with a quality control, 20 MB limit and downloadable result; no image upload or server dependency.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
@@ -32,9 +33,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 6. PDF to JPG
 7. Word to PDF
 8. Split PDF
-9. Image Compressor
-10. Image Resizer
-11. PNG to JPG
+9. Image Resizer
+10. PNG to JPG
 12. JPG to PNG
 13. HEIC to JPG
 14. Remove Image Background
