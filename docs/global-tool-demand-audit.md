@@ -23,7 +23,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 - **Online Stopwatch** replaces Paragraph Counter. It tracks elapsed time in the browser with Start, Pause, and Reset controls and requires no backend.
 - **Image Compressor** replaces Sentence Counter. It uses the Canvas API to compress JPG, PNG and WebP images to WebP locally in the browser, with a quality control, 20 MB upload-size limit, 40-megapixel guard and downloadable result; no image upload to a server.
-- **Image Resizer** replaces Duplicate Word Remover. It uses the Canvas API to resize JPG, PNG and WebP images locally, preserves aspect ratio, validates target dimensions, and offers a downloadable result; no image upload to a server.
+- **Image Resizer** replaces Duplicate Word Remover. It uses the Canvas API to resize JPG, PNG and WebP images locally, preserves aspect ratio, validates target dimensions and output size, and offers a downloadable result; no image upload to a server.
+- **Scientific Calculator** replaces Roman Numeral Converter. It evaluates expressions locally with arithmetic, powers, roots, trigonometry, logarithms, factorials and parentheses; trigonometric functions use radians.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
@@ -40,13 +41,12 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 13. HEIC to JPG
 14. Remove Image Background
 15. Currency Converter
-16. Scientific Calculator
-17. My IP Address
-18. Typing Speed Test
-19. Image to PDF
-20. Excel to PDF
-21. PPT to PDF
-22. WebP to JPG
+16. My IP Address
+17. Typing Speed Test
+18. Image to PDF
+19. Excel to PDF
+20. PPT to PDF
+21. WebP to JPG
 
 ### Tier 2: strong supporting intent
 26. Barcode Generator
