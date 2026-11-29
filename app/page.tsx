@@ -72,7 +72,6 @@ const tools:Tool[] = [
  {name:"Unicode Inspector",description:"Inspect Unicode code points and UTF-16 values for each character.",category:"Developer",icon:Code2},
  {name:"Line Difference Checker",description:"Compare two line-based text blocks and list lines unique to each side.",category:"Text",icon:FileText},
  {name:"CSV Column Extractor",description:"Extract one named or numbered column from CSV data.",category:"Developer",icon:Code2},
-,
  {name:"Length Converter",description:"Convert length values between metric and imperial units.",category:"Everyday",icon:Calculator},
  {name:"Weight Converter",description:"Convert mass and weight values between common metric and imperial units.",category:"Everyday",icon:Calculator},
  {name:"Volume Converter",description:"Convert liquid and volume measurements between common units.",category:"Everyday",icon:Calculator},
