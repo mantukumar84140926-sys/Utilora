@@ -29,6 +29,9 @@ const missingHandlers = homepageNames.filter(
 const errors = [];
 if (homepageNames.length !== 100) errors.push(`Expected 100 homepage tools; found ${homepageNames.length}`);
 if (routeSlugs.length !== 100) errors.push(`Expected 100 SEO routes; found ${routeSlugs.length}`);
+if (sitemapSlugs.length !== 100) errors.push(`Expected 100 tool sitemap entries; found ${sitemapSlugs.length}`);
+if (duplicates(sitemapSlugs).length) errors.push(`Duplicate sitemap entries: ${duplicates(sitemapSlugs).join(", ")}`);
+if (sitemapSlugs.some((slug) => !routeSlugs.includes(slug))) errors.push("Sitemap contains a tool route that does not exist");
 if (duplicates(homepageNames).length) errors.push(`Duplicate homepage tools: ${duplicates(homepageNames).join(", ")}`);
 if (duplicates(routeSlugs).length) errors.push(`Duplicate SEO routes: ${duplicates(routeSlugs).join(", ")}`);
 if (missingRoutes.length) errors.push(`Missing SEO routes: ${missingRoutes.join(", ")}`);
