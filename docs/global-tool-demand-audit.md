@@ -28,6 +28,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 - **Currency Converter** replaces Sales Commission Calculator. It fetches a selected currency pair from the free Frankfurter v2 reference-rate API (no key), converts the entered amount locally, and displays the rate date. Rates are reference values, not live trading or cash-exchange quotes.
 - **My IP Address** replaces CSV Column Extractor. It retrieves the visitor's public IP from ipify only after the visitor clicks the lookup button; the page discloses that ipify necessarily sees the IP address.
 - **Typing Speed Test** replaces Text Reverser. It runs a 60-second in-browser typing test and calculates words per minute and character accuracy locally.
+- **QR Code Generator** replaces HTML Entity Encoder. It uses the `qrcode` package to generate downloadable PNG QR codes locally in the browser, with size and error-correction controls; no QR content is sent to a third party.
 
 ### Tier 1: broad global intent
 1. QR Code Generator
