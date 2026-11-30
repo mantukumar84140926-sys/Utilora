@@ -12,7 +12,7 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 |---|---:|---|---|
 | QR Code Generator | ~50.0M | Implemented in draft | Keep; local PNG download |
 | Password Generator | ~20.0M | Existing | Keep; review length/options and security UX |
-| Compress PDF | ~7.5M | Gap | Highest remaining priority; do not label PDF re-save as compression unless size reduction is real |
+| Compress PDF | ~7.5M | Implemented in draft | Rasterizes pages to JPEG locally, warns about lost selectable text/vector detail, and only reports success when output is smaller |
 | Merge PDF | ~6.8M | Implemented in draft | Keep; browser-only merge |
 | JPG to PDF | ~6.2M | Implemented in draft | Keep; supports JPG and PNG |
 | Currency Converter | ~5.9M | Implemented in draft | Keep; reference-rate caveat and provider attribution |
@@ -20,7 +20,7 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 | Text to Speech | ~5.0M | Implemented in draft | Keep; browser voice availability varies |
 | Scientific Calculator | ~5.0M | Implemented in draft | Keep; radians and supported functions documented |
 | PDF to Word | ~4.9M | Gap | High priority; must preserve layout enough to be useful |
-| PDF to JPG | ~4.5M | Implemented in draft | PDF.js renders selected pages locally to separate JPG/PNG downloads; limited to 20 MB and 20 pages |
+| PDF to JPG | ~4.5M | Implemented in draft | PDF.js renders selected pages locally to separate JPG/PNG downloads; limited to 20 MB, 20 pages and 16 MP per page |
 | Online Timer | ~4.5M | Implemented in draft | Keep |
 | Word Counter | ~4.4M | Existing | Keep |
 | Word to PDF | ~4.1M | Gap | High priority; avoid pretending HTML print output is a faithful DOCX converter |
@@ -51,10 +51,8 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 
 ## Next build order
 
-1. **PDF compression** — only after a genuine compression path is chosen and file-size reduction is measured; re-saving a PDF is not enough.
-2. **PDF to JPG / PDF to PNG** — browser rendering, page selection, and memory limits.
-3. **PDF to Word / Word to PDF** — validate real document fidelity before publishing.
-4. **Barcode Generator** — use a real encoder and downloadable SVG/PNG.
+1. **PDF to Word / Word to PDF** — validate real document fidelity before publishing; avoid misleading conversions.
+2. **Barcode Generator** — use a real encoder and downloadable SVG/PNG.
 5. **HEIC to JPG** — confirm support on major mobile browsers; provide a clear unsupported-format message.
 6. **Image to Text (OCR)** — benchmark WASM/model size and performance on mobile.
 7. **Country-specific tax tools** — prioritize by Search Console country data; never claim one tax calculator works globally.
