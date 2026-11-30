@@ -10,7 +10,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         Let’s try that again.
       </h1>
       <p className="mt-4 max-w-lg text-base leading-7 text-slate-600">
-        This page hit an unexpected error. Your files are processed in your browser by supported tools, so you can safely retry or return to the toolkit.
+        This page hit an unexpected error. You can retry it or return to the toolkit.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button type="button" onClick={() => reset()} className="primary">
