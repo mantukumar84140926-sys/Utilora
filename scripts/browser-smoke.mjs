@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 
 const baseURL = process.env.BASE_URL || "http://127.0.0.1:3000";
 const browser = await chromium.launch({ headless: true });
@@ -118,6 +119,215 @@ try {
       failures.push(`FUNCTION FAILED: ${slug} (${String(error).slice(0, 220)})`);
     }
   }
+
+  const special = async (name, action) => {
+    try {
+      await action();
+      checks.push(`FUNCTION OK: ${name}`);
+    } catch (error) {
+      failures.push(`FUNCTION FAILED: ${name} (${String(error).slice(0, 240)})`);
+    }
+  };
+  const openTool = async slug => {
+    await page.goto(`${baseURL}/?tool=${slug}#toolbox`, { waitUntil: "domcontentloaded" });
+    await page.locator("#toolbox h2").waitFor({ state: "visible", timeout: 8000 });
+  };
+  const resultText = async () => (await page.locator("#toolbox pre").first().innerText()).trim();
+
+  await special("password-generator", async () => {
+    await openTool("password-generator");
+    const value = await resultText();
+    if (value.length < 8) throw new Error("Generated password is too short");
+  });
+  await special("age-calculator", async () => {
+    await openTool("age-calculator");
+    await page.locator("#toolbox textarea").first().fill("2000-01-01");
+    if (!/years/.test(await resultText())) throw new Error("Age result missing");
+  });
+  await special("time-zone-converter", async () => {
+    await openTool("time-zone-converter");
+    await page.locator("#toolbox textarea").first().fill("2026-01-01T12:00, Asia/Kolkata");
+    if (!/2026/.test(await resultText())) throw new Error("Time-zone conversion missing");
+  });
+  await special("world-clock", async () => {
+    await openTool("world-clock");
+    await page.locator("#toolbox textarea").first().fill("Asia/Kolkata, Europe/London");
+    const value = await resultText();
+    if (!/Asia\/Kolkata/.test(value) || !/Europe\/London/.test(value)) throw new Error("World clock zones missing");
+  });
+  await special("countdown-calculator", async () => {
+    await openTool("countdown-calculator");
+    await page.locator("#toolbox textarea").first().fill("2099-12-31T23:59");
+    if (!/days/.test(await resultText())) throw new Error("Countdown result missing");
+  });
+  await special("business-days-calculator", async () => {
+    await openTool("business-days-calculator");
+    await page.locator("#toolbox textarea").first().fill("2026-11-02, 2026-11-06");
+    if (!/5 weekdays/.test(await resultText())) throw new Error("Expected five weekdays");
+  });
+  await special("week-number-calculator", async () => {
+    await openTool("week-number-calculator");
+    await page.locator("#toolbox textarea").first().fill("2026-01-01");
+    if (!/ISO week 1, 2026/.test(await resultText())) throw new Error("Incorrect ISO week result");
+  });
+  await special("random-list-picker", async () => {
+    await openTool("random-list-picker");
+    await page.locator("#toolbox textarea").first().fill("apple\nbanana");
+    if (!["apple", "banana"].includes(await resultText())) throw new Error("Picked value not in list");
+  });
+  await special("random-team-generator", async () => {
+    await openTool("random-team-generator");
+    await page.locator("#toolbox textarea").first().fill("2\nA\nB\nC\nD");
+    if (!/Team 1:[\s\S]*Team 2:/.test(await resultText())) throw new Error("Team output missing");
+  });
+  await special("coin-flip", async () => {
+    await openTool("coin-flip");
+    if (!/^(Heads|Tails)$/.test(await resultText())) throw new Error("Invalid coin result");
+  });
+  await special("dice-roller", async () => {
+    await openTool("dice-roller");
+    await page.locator("#toolbox textarea").first().fill("2, 6");
+    if (!/Rolls:/.test(await resultText())) throw new Error("Dice roll output missing");
+  });
+  await special("currency-converter", async () => {
+    await openTool("currency-converter");
+    const selects = page.locator("#toolbox select");
+    await selects.nth(0).selectOption("USD");
+    await selects.nth(1).selectOption("USD");
+    await page.getByText("same currency", { exact: false }).waitFor({ state: "visible", timeout: 5000 });
+    if (!await page.getByText("$1.00", { exact: false }).count()) throw new Error("Same-currency amount missing");
+  });
+  await special("qr-code-generator", async () => {
+    await openTool("qr-code-generator");
+    await page.getByRole("button", { name: "Generate QR code" }).click();
+    await page.locator('#toolbox img[alt="Generated QR code"]').waitFor({ state: "visible", timeout: 10000 });
+  });
+  await special("wifi-qr-code-generator", async () => {
+    await openTool("wi-fi-qr-code-generator");
+    await page.getByLabel("Network name (SSID)").fill("Utilora-Test-WiFi");
+    await page.getByLabel("Wi-Fi password").fill("test-password-123");
+    await page.getByRole("button", { name: "Generate Wi-Fi QR code" }).click();
+    await page.locator('#toolbox img[alt="Wi-Fi QR code"]').waitFor({ state: "visible", timeout: 10000 });
+  });
+  await special("typing-speed-test", async () => {
+    await openTool("typing-speed-test");
+    await page.getByRole("button", { name: "Start test" }).click();
+    const field = page.locator("#toolbox textarea").last();
+    await field.waitFor({ state: "visible" });
+    await field.fill("Modern digital");
+    if (await field.isDisabled()) throw new Error("Typing input remained disabled");
+  });
+  await special("online-stopwatch", async () => {
+    await openTool("online-stopwatch");
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await page.waitForTimeout(1100);
+    const value = await page.locator("#toolbox").innerText();
+    if (!/00:00:0[1-9]/.test(value)) throw new Error("Stopwatch did not advance");
+  });
+  await special("online-timer", async () => {
+    await openTool("online-timer");
+    await page.locator("#toolbox textarea").first().fill("60");
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    if (!/01:00/.test(await page.locator("#toolbox").innerText())) throw new Error("Timer did not start at 60 seconds");
+  });
+  await special("text-to-speech", async () => {
+    await openTool("text-to-speech");
+    await page.locator("#toolbox textarea").first().fill("Hello from Utilora");
+    await page.getByRole("button", { name: "Speak text" }).click();
+    if (!/Ready to read aloud/.test(await page.locator("#toolbox").innerText())) throw new Error("Speech action did not accept text");
+    await page.getByRole("button", { name: "Stop" }).click();
+  });
+
+  const pngBase64 = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+    const pixels = ctx.createImageData(256, 256);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      pixels.data[i] = (i * 17) % 256;
+      pixels.data[i + 1] = (i * 29) % 256;
+      pixels.data[i + 2] = (i * 43) % 256;
+      pixels.data[i + 3] = 255;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  const imageFile = { name: "utilora-test.png", mimeType: "image/png", buffer: Buffer.from(pngBase64, "base64") };
+  const pdfDoc = await PDFDocument.create();
+  const pdfPage = pdfDoc.addPage([300, 300]);
+  const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  for (let i = 0; i < 20; i++) pdfPage.drawText("Utilora browser test PDF page " + i, { x: 20, y: 270 - i * 10, size: 8, font });
+  const pdfBytes = Buffer.from(await pdfDoc.save());
+  const pdfFile = { name: "utilora-test.pdf", mimeType: "application/pdf", buffer: pdfBytes };
+  const pdfFileTwo = { name: "utilora-test-two.pdf", mimeType: "application/pdf", buffer: pdfBytes };
+
+  await special("image-resizer", async () => {
+    await openTool("image-resizer");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.locator('#toolbox input[type="number"]').first().fill("100");
+    await page.getByRole("button", { name: "Resize image" }).click();
+    await page.getByText(/Resized image ready/).waitFor({ state: "visible", timeout: 10000 });
+  });
+  await special("image-format-converter", async () => {
+    await openTool("image-format-converter");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.locator("#toolbox select").selectOption("image/jpeg");
+    await page.getByRole("button", { name: "Convert image" }).click();
+    await page.getByText("Converted image ready").waitFor({ state: "visible", timeout: 10000 });
+  });
+  await special("image-compressor", async () => {
+    await openTool("image-compressor");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.getByRole("button", { name: "Compress image" }).click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector("#toolbox")?.textContent || "";
+      return text.includes("Compressed image ready") || text.includes("did not get smaller");
+    }, { timeout: 15000 });
+  });
+  await special("jpg-to-pdf", async () => {
+    await openTool("jpg-to-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.getByRole("button", { name: "Convert to PDF" }).click();
+    await page.getByText("PDF ready").waitFor({ state: "visible", timeout: 15000 });
+  });
+  await special("merge-pdf", async () => {
+    await openTool("merge-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles([pdfFile, pdfFileTwo]);
+    await page.getByRole("button", { name: "Merge PDFs" }).click();
+    await page.getByText("Your PDF is ready").waitFor({ state: "visible", timeout: 15000 });
+  });
+  await special("split-pdf", async () => {
+    await openTool("split-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.locator('#toolbox input:not([type="file"])').first().fill("1");
+    await page.getByRole("button", { name: "Extract pages" }).click();
+    await page.getByText("Your PDF is ready").waitFor({ state: "visible", timeout: 15000 });
+  });
+  await special("pdf-to-jpg", async () => {
+    await openTool("pdf-to-jpg");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.getByRole("button", { name: "Convert PDF to images" }).click();
+    await page.getByText(/1 image\(s\) ready/).waitFor({ state: "visible", timeout: 20000 });
+  });
+  await special("pdf-compressor", async () => {
+    await openTool("pdf-compressor");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.getByRole("button", { name: "Compress PDF" }).click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector("#toolbox")?.textContent || "";
+      return text.includes("PDF compressed successfully") || text.includes("did not get smaller");
+    }, { timeout: 20000 });
+  });
+  await special("my-ip-address", async () => {
+    await openTool("my-ip-address");
+    await page.getByRole("button", { name: "Show my IP" }).click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector("#toolbox")?.textContent || "";
+      return /Your public IP address|Could not retrieve your public IP/.test(text);
+    }, { timeout: 15000 });
+  });
 
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
