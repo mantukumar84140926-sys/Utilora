@@ -670,6 +670,62 @@ try {
     await page.setViewportSize({ width: 1280, height: 900 });
   });
 
+
+  // Corrupt-file handling: invalid uploads must fail clearly, never produce fake outputs.
+  await special("image-resizer-corrupt-file", async () => {
+    await openTool("image-resizer");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.jpg", mimeType: "image/jpeg", buffer: Buffer.from("not an image") });
+    await page.locator('#toolbox input[type="number"]').first().fill("300");
+    await page.getByRole("button", { name: "Resize image" }).click();
+    await page.getByText(/This image format could not be opened/).waitFor({ state: "visible", timeout: 5000 });
+  });
+
+  await special("image-compressor-corrupt-file", async () => {
+    await openTool("image-compressor");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.png", mimeType: "image/png", buffer: Buffer.from("not an image") });
+    await page.getByRole("button", { name: "Compress image" }).click();
+    await page.getByText(/This image format could not be opened/).waitFor({ state: "visible", timeout: 5000 });
+  });
+
+  await special("image-format-corrupt-file", async () => {
+    await openTool("image-format-converter");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.webp", mimeType: "image/webp", buffer: Buffer.from("not an image") });
+    await page.getByRole("button", { name: "Convert image" }).click();
+    await page.getByText(/This image could not be opened/).waitFor({ state: "visible", timeout: 5000 });
+  });
+
+  await special("merge-pdf-corrupt-file", async () => {
+    await openTool("merge-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles([
+      { name: "broken-one.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") },
+      { name: "broken-two.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") }
+    ]);
+    await page.getByRole("button", { name: "Merge PDFs" }).click();
+    await page.getByText(/Could not merge these PDFs/).waitFor({ state: "visible", timeout: 10000 });
+    if (await page.getByText("Your PDF is ready").count()) throw new Error("Invalid files produced a merged PDF");
+  });
+
+  await special("split-pdf-corrupt-file", async () => {
+    await openTool("split-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") });
+    await page.getByRole("button", { name: "Extract pages" }).click();
+    await page.getByText(/Failed to parse PDF|Invalid PDF|No PDF header|PDF document/i).waitFor({ state: "visible", timeout: 10000 });
+  });
+
+  await special("pdf-to-image-corrupt-file", async () => {
+    await openTool("pdf-to-jpg");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") });
+    await page.getByRole("button", { name: "Convert PDF to images" }).click();
+    await page.getByText(/Failed to parse PDF|Invalid PDF|No PDF header|PDF document/i).waitFor({ state: "visible", timeout: 10000 });
+  });
+
+  await special("pdf-compressor-corrupt-file", async () => {
+    await openTool("pdf-compressor");
+    await page.locator('#toolbox input[type="file"]').setInputFiles({ name: "broken.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") });
+    await page.getByRole("button", { name: "Compress PDF" }).click();
+    await page.getByText(/Failed to parse PDF|Invalid PDF|No PDF header|PDF document/i).waitFor({ state: "visible", timeout: 10000 });
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
