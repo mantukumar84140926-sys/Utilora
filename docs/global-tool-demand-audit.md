@@ -19,6 +19,8 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 ## Priority additions to evaluate
 
 ### Implemented on the audit branch\n- **Mortgage Calculator** replaces Simple Interest Calculator. It estimates monthly principal and interest with optional annual property tax and home insurance, total monthly payment and total interest; it clearly excludes HOA fees, mortgage insurance, closing costs and rate changes.
+- **PDF to JPG** replaces Morse Code to Text. PDF.js renders selected pages locally as separate JPG or PNG downloads, with 20 MB, 20-page and per-page pixel limits.
+- **PDF Compressor** replaces Text to Morse Code. It rasterizes pages to JPEG locally, warns that selectable/searchable text and vector detail are lost, and only reports success when the output is smaller.
 - **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. Available voices depend on the user's operating system/browser.
 - **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 - **Online Stopwatch** replaces Paragraph Counter. It tracks elapsed time in the browser with Start, Pause, and Reset controls and requires no backend.
