@@ -53,9 +53,9 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 
 1. **PDF to Word / Word to PDF** — validate real document fidelity before publishing; avoid misleading conversions.
 2. **Barcode Generator** — use a real encoder and downloadable SVG/PNG.
-5. **HEIC to JPG** — confirm support on major mobile browsers; provide a clear unsupported-format message.
-6. **Image to Text (OCR)** — benchmark WASM/model size and performance on mobile.
-7. **Country-specific tax tools** — prioritize by Search Console country data; never claim one tax calculator works globally.
+3. **HEIC to JPG** — confirm support on major mobile browsers; provide a clear unsupported-format message.
+4. **Image to Text (OCR)** — benchmark WASM/model size and performance on mobile.
+5. **Country-specific tax tools** — prioritize by Search Console country data; never claim one tax calculator works globally.
 
 ## Quality gates
 
