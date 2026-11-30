@@ -13,52 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  generate-lockfile:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Generate npm lockfile
-        run: npm install --package-lock-only --ignore-scripts
-      - name: Verify clean install
-        run: npm ci
-      - name: Audit tools
-        run: npm run audit:tools
-      - name: Lint
-        run: npm run lint
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Production build
-        run: npm run build
-      - name: Install browser test dependency
-        run: npm install --no-save playwright
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Start production server
-        run: npm run start -- --hostname 127.0.0.1 &
-      - name: Browser smoke tests
-        run: node scripts/browser-smoke.mjs
-        env:
-          BASE_URL: http://127.0.0.1:3000
-      - name: Commit lockfile to PR branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "No lockfile changes to commit."
-          else
-            git commit -m "build: commit reproducible npm lockfile"
-            git push origin HEAD:${{ github.head_ref }}
-          fi
-
   build-and-browser:
     runs-on: ubuntu-latest
     steps:
@@ -66,7 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+          cache: npm
+      - name: Verify reproducible install
+        run: npm ci
       - run: npm run audit:tools
       - run: npm run lint
       - run: npm run typecheck
