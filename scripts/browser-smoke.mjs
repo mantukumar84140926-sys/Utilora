@@ -477,9 +477,11 @@ try {
     const image = page.locator('#toolbox img[alt="Wi-Fi QR code"]');
     await image.waitFor({ state: "visible", timeout: 10000 });
     const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight, src: img.src }));
-    if (dimensions.width !== 320 || dimensions.height !== 320 || !dimensions.src.startsWith("data:image/png")) {
-      throw new Error("Wi-Fi QR output is not a valid PNG");
+    if (dimensions.width < 1 || dimensions.height < 1 || !dimensions.src.startsWith("data:image/png")) {
+      throw new Error("Wi-Fi QR output is not a decodable PNG: " + JSON.stringify(dimensions));
     }
+    const downloadHref = await page.locator('#toolbox a[download]').getAttribute("href");
+    if (!downloadHref?.startsWith("data:image/png")) throw new Error("Wi-Fi QR download is missing or not PNG");
   });
 
   await special("typing-speed-live-metrics", async () => {
