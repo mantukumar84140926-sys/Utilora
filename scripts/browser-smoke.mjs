@@ -657,15 +657,15 @@ try {
     throw lastError || new Error("ipify service unavailable");
   });
 
-  // Smoke the responsive layouts on a phone-sized viewport.
-  await special("mobile-responsive-tool-layouts", async () => {
+  // Check every one of the 100 tool workspaces at a phone-sized viewport.
+  await special("all-100-tools-mobile-responsive-layouts", async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const slug of ["word-counter", "currency-converter", "my-ip-address", "qr-code-generator", "wi-fi-qr-code-generator", "image-resizer", "merge-pdf", "pdf-compressor", "text-to-speech"]) {
-      await openTool(slug);
+    for (const tool of tools) {
+      await openTool(tool.slug);
       const heading = page.locator("#toolbox h2");
-      if (!(await heading.isVisible())) throw new Error(`${slug} heading is not visible on mobile`);
+      if (!(await heading.isVisible())) throw new Error(`${tool.slug} heading is not visible on mobile`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
-      if (overflow) throw new Error(`${slug} causes horizontal page overflow on mobile`);
+      if (overflow) throw new Error(`${tool.slug} causes horizontal page overflow on mobile`);
     }
     await page.setViewportSize({ width: 1280, height: 900 });
   });
