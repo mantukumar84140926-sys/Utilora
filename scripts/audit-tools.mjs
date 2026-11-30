@@ -38,6 +38,11 @@ const helperHandlers = new Set([
   ...[...execution.matchAll(/name==="([^"]+)"/g)].map((match) => match[1]),
   ...[...execution.matchAll(/"([^"]+)":\{/g)].map((match) => match[1]),
 ]);
+const unitBlock = execution.match(/const units:Record<string,Record<string,number>>=\\{([\\s\\S]*?)\\n \\};/);
+const unitHandlers = new Set(
+  [...(unitBlock?.[1] ?? "").matchAll(/"([^"]+)":\\{/g)].map((match) => match[1]),
+);
+for (const name of unitHandlers) helperHandlers.add(name);
 const componentHandlers = new Set([...workspace.matchAll(/active==="([^"]+)"/g)].map((match) => match[1]));
 const missingHandlers = homepageNames.filter(
   (name) => !directHandlers.has(name) && !helperHandlers.has(name) && !componentHandlers.has(name),
