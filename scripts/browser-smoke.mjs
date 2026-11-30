@@ -139,6 +139,17 @@ try {
     const value = await resultText();
     if (value.length < 8) throw new Error("Generated password is too short");
   });
+  await special("uuid-generator", async () => {
+    await openTool("uuid-generator");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(await resultText())) {
+      throw new Error("Invalid UUID v4 output");
+    }
+  });
+  await special("ipv6-address-validator", async () => {
+    await openTool("ipv6-address-validator");
+    await page.locator("#toolbox textarea").first().fill("2001:db8::1");
+    if (!/Valid IPv6 address/.test(await resultText())) throw new Error("Valid IPv6 input was rejected");
+  });
   await special("age-calculator", async () => {
     await openTool("age-calculator");
     await page.locator("#toolbox textarea").first().fill("2000-01-01");
@@ -202,7 +213,7 @@ try {
     await page.getByRole("button", { name: "Generate QR code" }).click();
     await page.locator('#toolbox img[alt="Generated QR code"]').waitFor({ state: "visible", timeout: 10000 });
   });
-  await special("wifi-qr-code-generator", async () => {
+  await special("wi-fi-qr-code-generator", async () => {
     await openTool("wi-fi-qr-code-generator");
     await page.getByLabel("Network name (SSID)").fill("Utilora-Test-WiFi");
     await page.getByLabel("Wi-Fi password").fill("test-password-123");
