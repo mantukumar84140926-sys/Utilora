@@ -726,6 +726,63 @@ try {
     await page.getByText(/Failed to parse PDF|Invalid PDF|No PDF header|PDF document/i).waitFor({ state: "visible", timeout: 10000 });
   });
 
+
+  // Invalid and boundary inputs for common calculators and developer utilities.
+  await special("json-formatter-invalid-input", async () => {
+    await openTool("json-formatter");
+    await page.locator("#toolbox textarea").first().fill("{broken json");
+    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed JSON was not rejected");
+  });
+
+  await special("json-minifier-invalid-input", async () => {
+    await openTool("json-minifier");
+    await page.locator("#toolbox textarea").first().fill('{"broken":');
+    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed JSON was not rejected");
+  });
+
+  await special("scientific-calculator-zero-division", async () => {
+    await openTool("scientific-calculator");
+    await page.locator("#toolbox textarea").first().fill("1/0");
+    if (!/Invalid input/.test(await resultText())) throw new Error("Division by zero was not rejected");
+  });
+
+  await special("bmi-calculator-invalid-height", async () => {
+    await openTool("bmi-calculator");
+    await page.locator("#toolbox textarea").first().fill("0, 65");
+    if (!/Enter height in cm/.test(await resultText())) throw new Error("Zero height was not rejected");
+  });
+
+  await special("age-calculator-future-date", async () => {
+    await openTool("age-calculator");
+    await page.locator("#toolbox textarea").first().fill("2099-01-01");
+    if (!/valid past birth date/.test(await resultText())) throw new Error("Future birth date was not rejected");
+  });
+
+  await special("url-decoder-malformed-sequence", async () => {
+    await openTool("url-encoder");
+    await page.locator("#toolbox select").selectOption("Decode");
+    await page.locator("#toolbox textarea").first().fill("%E0%A4");
+    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed URL encoding was not rejected");
+  });
+
+  await special("regex-nested-quantifier-protection", async () => {
+    await openTool("regex-tester");
+    await page.locator("#toolbox textarea").first().fill("/(a+)+/\n" + "a".repeat(30));
+    if (!/Invalid input/.test(await resultText())) throw new Error("Unsafe nested quantifier pattern was not rejected");
+  });
+
+  await special("ratio-calculator-zero-input", async () => {
+    await openTool("ratio-simplifier");
+    await page.locator("#toolbox textarea").first().fill("0, 10");
+    if (!/positive whole numbers/.test(await resultText())) throw new Error("Zero ratio component was not rejected");
+  });
+
+  await special("date-difference-invalid-date", async () => {
+    await openTool("date-difference-calculator");
+    await page.locator("#toolbox textarea").first().fill("2026-02-30, 2026-03-01");
+    if (!/Enter two dates/.test(await resultText())) throw new Error("Impossible calendar date was not rejected");
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
