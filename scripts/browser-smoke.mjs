@@ -340,6 +340,166 @@ try {
     }, { timeout: 15000 });
   });
 
+
+  // Verify that generated files contain usable output, not only a success label.
+  const readDownload = async () => {
+    const link = page.locator('#toolbox a[download]').first();
+    await link.waitFor({ state: "visible", timeout: 10000 });
+    const href = await link.getAttribute("href");
+    if (!href) throw new Error("Download link has no file URL");
+    return await page.evaluate(async url => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Could not read generated download");
+      const blob = await response.blob();
+      return { type: blob.type, size: blob.size, base64: await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+        reader.readAsDataURL(blob);
+      }) };
+    }, href);
+  };
+
+  await special("image-resizer-output-integrity", async () => {
+    await openTool("image-resizer");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.locator('#toolbox input[type="number"]').first().fill("100");
+    await page.getByRole("button", { name: "Resize image" }).click();
+    await page.getByText(/Resized image ready/).waitFor({ state: "visible", timeout: 10000 });
+    const output = await readDownload();
+    const info = await page.evaluate(async base64 => {
+      const blob = await (await fetch("data:application/octet-stream;base64," + base64)).blob();
+      const bitmap = await createImageBitmap(blob);
+      const value = { width: bitmap.width, height: bitmap.height };
+      bitmap.close();
+      return value;
+    }, output.base64);
+    if (info.width !== 100 || info.height !== 100 || output.size < 100) throw new Error("Resized file dimensions or bytes are invalid");
+  });
+
+  await special("image-format-output-integrity", async () => {
+    await openTool("image-format-converter");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.locator("#toolbox select").selectOption("image/jpeg");
+    await page.getByRole("button", { name: "Convert image" }).click();
+    await page.getByText("Converted image ready").waitFor({ state: "visible", timeout: 10000 });
+    const output = await readDownload();
+    if (output.type !== "image/jpeg" || output.size < 100) throw new Error("Converted file is not a valid JPEG blob");
+  });
+
+  await special("jpg-to-pdf-output-integrity", async () => {
+    await openTool("jpg-to-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
+    await page.getByRole("button", { name: "Convert to PDF" }).click();
+    await page.getByText("PDF ready").waitFor({ state: "visible", timeout: 15000 });
+    const output = await readDownload();
+    const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
+    if (parsed.getPageCount() !== 1 || output.type !== "application/pdf") throw new Error("Image-to-PDF output did not parse as a one-page PDF");
+  });
+
+  await special("merge-pdf-output-integrity", async () => {
+    await openTool("merge-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles([pdfFile, pdfFileTwo]);
+    await page.getByRole("button", { name: "Merge PDFs" }).click();
+    await page.getByText("Your PDF is ready").waitFor({ state: "visible", timeout: 15000 });
+    const output = await readDownload();
+    const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
+    if (parsed.getPageCount() !== 2) throw new Error("Merged PDF should contain two pages");
+  });
+
+  await special("split-pdf-output-integrity", async () => {
+    await openTool("split-pdf");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.locator('#toolbox input:not([type="file"])').first().fill("1");
+    await page.getByRole("button", { name: "Extract pages" }).click();
+    await page.getByText("Your PDF is ready").waitFor({ state: "visible", timeout: 15000 });
+    const output = await readDownload();
+    const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
+    if (parsed.getPageCount() !== 1) throw new Error("Extracted PDF should contain one page");
+  });
+
+  await special("pdf-compressor-output-integrity", async () => {
+    await openTool("pdf-compressor");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.locator("#toolbox select").selectOption("small");
+    await page.getByRole("button", { name: "Compress PDF" }).click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector("#toolbox")?.textContent || "";
+      return text.includes("PDF compressed successfully") || text.includes("did not get smaller");
+    }, null, { timeout: 20000 });
+    const downloadCount = await page.locator('#toolbox a[download]').count();
+    if (downloadCount) {
+      const output = await readDownload();
+      const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
+      if (parsed.getPageCount() !== 1 || output.type !== "application/pdf") throw new Error("Compressed PDF output is invalid");
+    } else if (!/did not get smaller/i.test(await page.locator("#toolbox").innerText())) {
+      throw new Error("Compression produced neither a valid file nor an honest no-size-reduction notice");
+    }
+  });
+
+  await special("pdf-to-jpg-output-integrity", async () => {
+    await openTool("pdf-to-jpg");
+    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.getByRole("button", { name: "Convert PDF to images" }).click();
+    await page.getByText(/1 image\(s\) ready/).waitFor({ state: "visible", timeout: 20000 });
+    const link = page.locator('#toolbox a[download]').first();
+    const href = await link.getAttribute("href");
+    if (!href) throw new Error("Converted page has no downloadable image");
+    const dimensions = await page.evaluate(async url => {
+      const blob = await (await fetch(url)).blob();
+      const bitmap = await createImageBitmap(blob);
+      const value = { width: bitmap.width, height: bitmap.height, type: blob.type, size: blob.size };
+      bitmap.close();
+      return value;
+    }, href);
+    if (dimensions.width < 1 || dimensions.height < 1 || dimensions.type !== "image/jpeg" || dimensions.size < 100) {
+      throw new Error("PDF page image is invalid");
+    }
+  });
+
+  await special("qr-code-output-integrity", async () => {
+    await openTool("qr-code-generator");
+    await page.locator('#toolbox textarea').first().fill("https://utilora-ten.vercel.app/test");
+    await page.getByRole("button", { name: "Generate QR code" }).click();
+    const image = page.locator('#toolbox img[alt="Generated QR code"]');
+    await image.waitFor({ state: "visible", timeout: 10000 });
+    const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight, src: img.src }));
+    if (dimensions.width !== 320 || dimensions.height !== 320 || !dimensions.src.startsWith("data:image/png")) {
+      throw new Error("QR output is not a valid 320px PNG");
+    }
+    if (!await page.locator('#toolbox a[download]').count()) throw new Error("QR download link missing");
+  });
+
+  await special("wifi-qr-output-integrity", async () => {
+    await openTool("wi-fi-qr-code-generator");
+    await page.getByLabel("Network name (SSID)").fill("Utilora-Test-WiFi");
+    await page.getByLabel("Wi-Fi password").fill("test-password-123");
+    await page.getByRole("button", { name: "Generate Wi-Fi QR code" }).click();
+    const image = page.locator('#toolbox img[alt="Wi-Fi QR code"]');
+    await image.waitFor({ state: "visible", timeout: 10000 });
+    const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight, src: img.src }));
+    if (dimensions.width !== 360 || dimensions.height !== 360 || !dimensions.src.startsWith("data:image/png")) {
+      throw new Error("Wi-Fi QR output is not a valid PNG");
+    }
+  });
+
+  await special("typing-speed-live-metrics", async () => {
+    await openTool("typing-speed-test");
+    await page.getByRole("button", { name: "Start test" }).click();
+    const field = page.locator("#toolbox textarea").last();
+    await field.fill("Modern digital");
+    const panel = await page.locator("#toolbox").innerText();
+    if (!/100%/.test(panel) || !/WPM/.test(panel)) throw new Error("Typing accuracy/WPM metrics did not update");
+  });
+
+  await special("timer-countdown-progress", async () => {
+    await openTool("online-timer");
+    await page.locator("#toolbox textarea").first().fill("60");
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await page.waitForTimeout(1200);
+    const panel = await page.locator("#toolbox").innerText();
+    if (!/00:59/.test(panel)) throw new Error("Timer did not count down after starting");
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
