@@ -502,6 +502,114 @@ try {
     if (!/00:59/.test(panel)) throw new Error("Timer did not count down after starting");
   });
 
+
+  // Deeper integration and validation checks: exercise both success and failure paths.
+  await special("currency-live-rate-response", async () => {
+    await page.route("https://api.frankfurter.dev/v2/rate/**", route => route.fulfill({
+      status: 200, contentType: "application/json",
+      body: JSON.stringify({ date: "2026-11-27", base: "USD", quote: "EUR", rate: 0.925 })
+    }));
+    await openTool("currency-converter");
+    await page.locator('#toolbox input[type="number"]').fill("10");
+    await page.locator("#toolbox select").nth(0).selectOption("USD");
+    await page.locator("#toolbox select").nth(1).selectOption("EUR");
+    await page.getByText("€9.25", { exact: false }).waitFor({ state: "visible", timeout: 5000 });
+    if (!/2026-11-27/.test(await page.locator("#toolbox").innerText())) throw new Error("Currency rate date missing");
+    await page.unroute("https://api.frankfurter.dev/v2/rate/**");
+  });
+
+  await special("currency-rate-error-state", async () => {
+    await page.route("https://api.frankfurter.dev/v2/rate/**", route => route.fulfill({
+      status: 503, contentType: "application/json", body: JSON.stringify({ message: "temporarily unavailable" })
+    }));
+    await openTool("currency-converter");
+    await page.locator("#toolbox select").nth(0).selectOption("GBP");
+    await page.locator("#toolbox select").nth(1).selectOption("INR");
+    await page.getByText(/Exchange rate is temporarily unavailable/).waitFor({ state: "visible", timeout: 5000 });
+    await page.unroute("https://api.frankfurter.dev/v2/rate/**");
+  });
+
+  await special("public-ip-valid-response", async () => {
+    await page.route("https://api.ipify.org/**", route => route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify({ ip: "203.0.113.42" })
+    }));
+    await openTool("my-ip-address");
+    await page.getByRole("button", { name: "Show my IP" }).click();
+    await page.getByText("203.0.113.42", { exact: true }).waitFor({ state: "visible", timeout: 5000 });
+    await page.unroute("https://api.ipify.org/**");
+  });
+
+  await special("public-ip-error-state", async () => {
+    await page.route("https://api.ipify.org/**", route => route.fulfill({
+      status: 502, contentType: "application/json", body: "{}"
+    }));
+    await openTool("my-ip-address");
+    await page.getByRole("button", { name: "Show my IP" }).click();
+    await page.getByText(/Could not retrieve your public IP/).waitFor({ state: "visible", timeout: 5000 });
+    await page.unroute("https://api.ipify.org/**");
+  });
+
+  await special("text-to-speech-invokes-browser-engine", async () => {
+    await openTool("text-to-speech");
+    await page.locator("#toolbox textarea").first().fill("Speech integration test");
+    await page.evaluate(() => {
+      const synth = window.speechSynthesis;
+      Object.defineProperty(synth, "speak", { configurable: true, value: utterance => {
+        window.__utiloraSpokenText = utterance.text;
+      }});
+      Object.defineProperty(synth, "cancel", { configurable: true, value: () => {} });
+    });
+    await page.getByRole("button", { name: "Speak text" }).click();
+    const spoken = await page.evaluate(() => window.__utiloraSpokenText || "");
+    if (spoken !== "Speech integration test") throw new Error("Browser speech engine was not called with the entered text");
+  });
+
+  await special("qr-empty-input-validation", async () => {
+    await openTool("qr-code-generator");
+    await page.getByLabel("Website URL or text").fill("");
+    await page.getByRole("button", { name: "Generate QR code" }).click();
+    await page.getByText(/Enter a URL or text to encode/).waitFor({ state: "visible" });
+    if (await page.locator('#toolbox img[alt="Generated QR code"]').count()) throw new Error("QR was generated for empty input");
+  });
+
+  await special("qr-overlength-validation", async () => {
+    await openTool("qr-code-generator");
+    await page.getByLabel("Website URL or text").fill("x".repeat(2501));
+    await page.getByRole("button", { name: "Generate QR code" }).click();
+    await page.getByText(/under 2,500 characters/).waitFor({ state: "visible" });
+  });
+
+  await special("wifi-empty-ssid-validation", async () => {
+    await openTool("wi-fi-qr-code-generator");
+    await page.getByRole("button", { name: "Generate Wi-Fi QR code" }).click();
+    await page.getByText(/Enter your Wi-Fi network name/).waitFor({ state: "visible" });
+  });
+
+  await special("wifi-password-required-validation", async () => {
+    await openTool("wi-fi-qr-code-generator");
+    await page.getByLabel("Network name (SSID)").fill("Test-WiFi");
+    await page.getByRole("button", { name: "Generate Wi-Fi QR code" }).click();
+    await page.getByText(/Enter the Wi-Fi password or choose an open network/).waitFor({ state: "visible" });
+  });
+
+  await special("wifi-open-network-mode", async () => {
+    await openTool("wi-fi-qr-code-generator");
+    await page.getByLabel("Network name (SSID)").fill("Public-WiFi");
+    await page.locator("#toolbox select").selectOption("nopass");
+    await page.getByRole("button", { name: "Generate Wi-Fi QR code" }).click();
+    await page.locator('#toolbox img[alt="Wi-Fi QR code"]').waitFor({ state: "visible", timeout: 10000 });
+  });
+
+  await special("image-tool-no-file-validation", async () => {
+    await openTool("image-resizer");
+    if (!await page.getByRole("button", { name: "Resize image" }).isDisabled()) throw new Error("Resize should be disabled without a file");
+  });
+
+  await special("pdf-tool-no-file-validation", async () => {
+    await openTool("merge-pdf");
+    if (!await page.getByRole("button", { name: "Merge PDFs" }).isDisabled()) throw new Error("Merge should be disabled without PDF files");
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
