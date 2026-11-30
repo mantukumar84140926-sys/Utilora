@@ -783,6 +783,31 @@ try {
     if (!/Enter two dates/.test(await resultText())) throw new Error("Impossible calendar date was not rejected");
   });
 
+
+  // Calculator and developer-tool invalid-input boundaries.
+  const invalidCases = [
+    ["percentage-calculator", "not-a-number, 100", /Enter percentage, total/],
+    ["bmi-calculator", "0, 65", /Enter height in cm, weight in kg/],
+    ["scientific-calculator", "sqrt(-1)", /Result is outside the supported numeric range/],
+    ["scientific-calculator", "171!", /Factorial requires an integer from 0 to 170/],
+    ["ipv4-address-validator", "999.1.1.1", /Invalid IPv4 address/],
+    ["ipv6-address-validator", "not-an-ip", /Invalid IPv6 address/],
+    ["ip-subnet-calculator", "192.168.1.1/33", /Invalid IPv4 address or CIDR prefix/],
+    ["cron-expression-validator", "0 0 1 1 1 1", /Enter five valid cron fields/],
+    ["business-days-calculator", "2026-02-30, 2026-03-01", /Enter two real calendar dates/],
+    ["work-hours-calculator", "09:00, 10:00, 90", /Break cannot exceed elapsed work time/],
+    ["countdown-calculator", "2000-01-01T00:00", /already passed/],
+    ["time-zone-converter", "2026-01-01T12:00, Mars/Olympus", /Unknown time zone/]
+  ];
+  for (const [slug, input, expected] of invalidCases) {
+    await special(`invalid-input-${slug}-${input.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}`, async () => {
+      await openTool(slug);
+      await page.locator("#toolbox textarea").first().fill(input);
+      const value = await resultText();
+      if (!expected.test(value)) throw new Error(`Expected validation ${expected}, received: ${value}`);
+    });
+  }
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
