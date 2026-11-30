@@ -1,17 +1,35 @@
-name: Build check
+name: Build and browser checks
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: utilora-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  build-and-browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+          cache: npm
+      - name: Verify reproducible install
+        run: npm ci
+      - run: npm run audit:tools
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run start -- --hostname 127.0.0.1 &
+      - run: node scripts/browser-smoke.mjs
+        env:
+          BASE_URL: http://127.0.0.1:3000
