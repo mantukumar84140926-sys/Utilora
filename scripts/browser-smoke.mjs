@@ -848,6 +848,21 @@ try {
     });
   }
 
+
+  // Confirm every tool exposes keyboard-focusable controls and Tab can move focus.
+  await special("all-100-tools-keyboard-navigation", async () => {
+    for (const tool of tools) {
+      await openTool(tool.slug);
+      const controls = page.locator('#toolbox button:not([disabled]), #toolbox input:not([disabled]), #toolbox textarea:not([disabled]), #toolbox select:not([disabled]), #toolbox a[href]');
+      if (await controls.count() === 0) throw new Error(`${tool.slug} has no keyboard-focusable control`);
+      await controls.first().focus();
+      const before = await page.evaluate(() => document.activeElement);
+      await page.keyboard.press("Tab");
+      const moved = await page.evaluate(previous => document.activeElement !== previous, before);
+      if (!moved) throw new Error(`${tool.slug} does not advance focus with Tab`);
+    }
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
