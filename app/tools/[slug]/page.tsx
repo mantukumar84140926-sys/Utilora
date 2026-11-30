@@ -130,7 +130,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
   const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : tool.slug === "my-ip-address" ? "Selecting the lookup sends a request to ipify, which necessarily sees your public IP address. Utilora does not receive or store the address." : tool.slug === "text-to-speech" ? "Your text is passed to your browser or device speech engine. Voice availability and processing depend on that browser and device; do not use sensitive text." : "The current interactive utility is designed to process its input in your browser. Avoid entering sensitive information into any online tool.";
   const siteUrl = "https://utilora-ten.vercel.app";
-  const schema = [{
+  const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: tool.name,
@@ -139,15 +139,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     isAccessibleForFree: true,
     description: tool.description,
     url: siteUrl + "/tools/" + tool.slug,
-  }, {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "Is " + tool.name + " free?", acceptedAnswer: { "@type": "Answer", text: "Yes. Utilora provides this tool free to use and does not require an account." } },
-      { "@type": "Question", name: "Do I need to install anything?", acceptedAnswer: { "@type": "Answer", text: "No installation is required. Use a modern web browser on a phone, tablet or computer." } },
-      { "@type": "Question", name: "Is my input uploaded?", acceptedAnswer: { "@type": "Answer", text: privacyAnswer } },
-    ],
-  }];
+  };
 
   return (
     <main className="shell max-w-3xl py-14 md:py-20">
