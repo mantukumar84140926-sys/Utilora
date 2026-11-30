@@ -129,7 +129,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!tool) notFound();
 
   const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
-  const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : tool.slug === "my-ip-address" ? "Selecting the lookup sends a request to ipify, which necessarily sees your public IP address. Utilora does not receive or store the address." : "The current interactive utility is designed to process its input in your browser. Avoid entering sensitive information into any online tool.";
+  const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : tool.slug === "my-ip-address" ? "Selecting the lookup sends a request to ipify, which necessarily sees your public IP address. Utilora does not receive or store the address." : tool.slug === "text-to-speech" ? "Your text is passed to your browser or device speech engine. Voice availability and processing depend on that browser and device; do not use sensitive text." : "The current interactive utility is designed to process its input in your browser. Avoid entering sensitive information into any online tool.";
   const siteUrl = "https://utilora-ten.vercel.app";
   const schema = [{
     "@context": "https://schema.org",
