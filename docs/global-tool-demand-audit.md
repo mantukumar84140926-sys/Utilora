@@ -18,7 +18,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 
 ## Priority additions to evaluate
 
-### Implemented on the audit branch
+### Implemented on the audit branch\n- **Mortgage Calculator** replaces Simple Interest Calculator. It estimates monthly principal and interest with optional annual property tax and home insurance, total monthly payment and total interest; it clearly excludes HOA fees, mortgage insurance, closing costs and rate changes.
 - **Text to Speech** replaces Character Frequency Counter in the 100-tool catalogue. It uses the browser's built-in Speech Synthesis API, provides Speak and Stop controls, and does not upload the text. Available voices depend on the user's operating system/browser.
 - **Online Timer** replaces Days in Month Calculator. It provides a browser-side countdown with Start, Pause, and Reset controls, accepts durations from 1 to 86,400 seconds, and needs no backend.
 - **Online Stopwatch** replaces Paragraph Counter. It tracks elapsed time in the browser with Start, Pause, and Reset controls and requires no backend.
@@ -84,7 +84,7 @@ The current 100 includes many overlapping low-intent variants: separate sentence
 Do not delete tools solely because a keyword estimate is lower. First consolidate overlapping tools and keep a balanced mix. Candidates to merge or replace when a genuinely working replacement is ready:
 - Sentence Counter, Paragraph Counter, Line Counter, Character Frequency Counter → consolidate into a comprehensive Text Analyzer; keep Word Counter as its own landing page.
 - Text Reverser, Duplicate Word Remover, Remove Duplicate Lines, Sort Lines, Whitespace Cleaner → retain only the most useful distinct list/text cleaners.
-- Average Calculator, Simple Interest Calculator, Factorial Calculator, Prime Number Checker, GCD/LCM, Roman Numeral Converter → reduce niche math utilities to leave room for mainstream scientific calculator and finance tools.
+- Average Calculator, Factorial Calculator, Prime Number Checker, GCD/LCM, Roman Numeral Converter → reduce niche math utilities to leave room for mainstream scientific calculator and finance tools.
 - IPv4/IPv6 validators, MAC formatter, Cron validator, binary/hex text tools → keep a smaller developer section rather than letting it dominate the global catalogue.
 - Several date helpers overlap; keep Age Calculator, Date Difference, Countdown, and Time Zone Converter, then use remaining slots for higher-demand tasks.
 
