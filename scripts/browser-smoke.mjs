@@ -731,19 +731,19 @@ try {
   await special("json-formatter-invalid-input", async () => {
     await openTool("json-formatter");
     await page.locator("#toolbox textarea").first().fill("{broken json");
-    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed JSON was not rejected");
+    if (!/JSON|property|position|Unexpected|Expected/i.test(await resultText())) throw new Error("Malformed JSON was not rejected with a useful parser error");
   });
 
   await special("json-minifier-invalid-input", async () => {
     await openTool("json-minifier");
     await page.locator("#toolbox textarea").first().fill('{"broken":');
-    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed JSON was not rejected");
+    if (!/JSON|property|position|Unexpected|Expected/i.test(await resultText())) throw new Error("Malformed JSON was not rejected with a useful parser error");
   });
 
   await special("scientific-calculator-zero-division", async () => {
     await openTool("scientific-calculator");
     await page.locator("#toolbox textarea").first().fill("1/0");
-    if (!/Invalid input/.test(await resultText())) throw new Error("Division by zero was not rejected");
+    if (!/Result is outside the supported numeric range/.test(await resultText())) throw new Error("Division by zero was not rejected with a useful calculation error");
   });
 
   await special("bmi-calculator-invalid-height", async () => {
@@ -762,13 +762,13 @@ try {
     await openTool("url-encoder");
     await page.locator("#toolbox select").selectOption("Decode");
     await page.locator("#toolbox textarea").first().fill("%E0%A4");
-    if (!/Invalid input/.test(await resultText())) throw new Error("Malformed URL encoding was not rejected");
+    if (!/URI malformed|URIError|malformed URI/i.test(await resultText())) throw new Error("Malformed URL encoding was not rejected with a useful decode error");
   });
 
   await special("regex-nested-quantifier-protection", async () => {
     await openTool("regex-tester");
     await page.locator("#toolbox textarea").first().fill("/(a+)+/\n" + "a".repeat(30));
-    if (!/Invalid input/.test(await resultText())) throw new Error("Unsafe nested quantifier pattern was not rejected");
+    if (!/Nested quantified groups are blocked/.test(await resultText())) throw new Error("Unsafe nested quantifier pattern was not blocked");
   });
 
   await special("ratio-calculator-zero-input", async () => {
