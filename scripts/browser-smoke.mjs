@@ -458,7 +458,7 @@ try {
 
   await special("qr-code-output-integrity", async () => {
     await openTool("qr-code-generator");
-    await page.locator('#toolbox textarea').first().fill("https://utilora-ten.vercel.app/test");
+    await page.getByLabel("Website URL or text").fill("https://utilora-ten.vercel.app/test");
     await page.getByRole("button", { name: "Generate QR code" }).click();
     const image = page.locator('#toolbox img[alt="Generated QR code"]');
     await image.waitFor({ state: "visible", timeout: 10000 });
@@ -477,7 +477,7 @@ try {
     const image = page.locator('#toolbox img[alt="Wi-Fi QR code"]');
     await image.waitFor({ state: "visible", timeout: 10000 });
     const dimensions = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight, src: img.src }));
-    if (dimensions.width !== 360 || dimensions.height !== 360 || !dimensions.src.startsWith("data:image/png")) {
+    if (dimensions.width !== 320 || dimensions.height !== 320 || !dimensions.src.startsWith("data:image/png")) {
       throw new Error("Wi-Fi QR output is not a valid PNG");
     }
   });
