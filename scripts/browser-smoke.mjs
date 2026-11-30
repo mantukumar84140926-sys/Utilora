@@ -91,7 +91,7 @@ try {
     ["volume-converter", "1, l, ml", /1000 ml/],
     ["area-converter", "1, m2, ft2", /10\.7/],
     ["speed-converter", "36, km\/h, m\/s", /10 m\/s/],
-    ["data-storage-converter", "1, GB, MB", /1024 MB/],
+    ["data-storage-converter", "1, GB, MB", /1024\.0000 MB/],
     ["work-hours-calculator", "09:00, 17:30, 30", /8 hours, 0 minutes/],
     ["fuel-cost-calculator", "350, 18, 105", /Estimated cost: 2041\.67/],
     ["electricity-cost-calculator", "100, 5, 30, 8", /Estimated cost: 120\.00/],
