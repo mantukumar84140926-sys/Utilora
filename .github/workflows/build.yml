@@ -19,5 +19,6 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run audit:tools
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
