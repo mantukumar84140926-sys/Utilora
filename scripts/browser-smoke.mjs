@@ -284,7 +284,7 @@ try {
     await page.waitForFunction(() => {
       const text = document.querySelector("#toolbox")?.textContent || "";
       return text.includes("Compressed image ready") || text.includes("did not get smaller");
-    }, { timeout: 15000 });
+    }, null, { timeout: 15000 });
   });
   await special("jpg-to-pdf", async () => {
     await openTool("jpg-to-pdf");
@@ -318,7 +318,7 @@ try {
     await page.waitForFunction(() => {
       const text = document.querySelector("#toolbox")?.textContent || "";
       return text.includes("PDF compressed successfully") || text.includes("did not get smaller");
-    }, { timeout: 20000 });
+    }, null, { timeout: 20000 });
   });
   await special("my-ip-address", async () => {
     await openTool("my-ip-address");
