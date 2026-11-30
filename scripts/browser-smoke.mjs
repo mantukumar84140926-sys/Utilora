@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { PDFDocument, StandardFonts } from "pdf-lib";
+import { isIP } from "node:net";
 
 const baseURL = process.env.BASE_URL || "http://127.0.0.1:3000";
 const browser = await chromium.launch({ headless: true });
@@ -647,10 +648,8 @@ try {
         const response = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(12000) });
         if (!response.ok) throw new Error(`ipify HTTP ${response.status}`);
         const data = await response.json();
-        const ipv4 = /^(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}$/;
-        const ipv6 = /^[0-9a-f:]+$/i;
-        if (typeof data.ip !== "string" || !(ipv4.test(data.ip) || (data.ip.includes(":") && ipv6.test(data.ip)))) {
-          throw new Error("ipify returned an invalid IP address");
+        if (typeof data.ip !== "string" || isIP(data.ip) === 0) {
+          throw new Error("ipify returned an invalid IP address: " + String(data.ip).slice(0, 80));
         }
       } catch (error) { lastError = error; }
       if (!lastError) return;
