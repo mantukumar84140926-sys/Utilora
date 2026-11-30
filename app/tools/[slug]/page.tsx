@@ -105,7 +105,6 @@ const tools = [
   { slug:"dice-roller", name:"Dice Roller", description:"Roll one or more virtual dice with a chosen number of sides.", category:"Everyday", example:"Enter number of dice, number of sides (example: 2, 6).", steps:["Enter the number of dice and number of sides separated by a comma (example: 2, 6).","Choose 1–100 dice and 2–1000 sides per die.","Use Roll again to generate a fresh set of results."] },
 ] as const;
 
-type Tool = (typeof tools)[number];
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
