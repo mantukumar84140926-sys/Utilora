@@ -65,7 +65,8 @@ if (missingRouteNames.length) errors.push("Homepage tools missing SEO pages: " +
 if (missingHandlers.length) errors.push("Tools without a detected execution path: " + missingHandlers.join(", "));
 if (!routePage.includes("generateStaticParams") || !routePage.includes("generateMetadata")) errors.push("SEO tool routes must be statically enumerated and have per-tool metadata");
 if (!routePage.includes('alternates: { canonical: "/tools/" + tool.slug }')) errors.push("SEO tool pages must define a canonical URL");
-if (!routePage.includes('"@type": "WebApplication"') || !routePage.includes('"@type": "FAQPage"')) errors.push("SEO tool pages must include WebApplication and FAQPage structured data");
+if (!routePage.includes('"@type": "WebApplication"')) errors.push("SEO tool pages must include WebApplication structured data");
+if (routePage.includes('"@type": "FAQPage"')) errors.push("Do not emit FAQPage rich-result schema; keep FAQs visible as page content only.");
 if (!layoutPage.includes("metadataBase: new URL(siteUrl)")) errors.push("Root metadataBase is missing");
 if (!robotsPage.includes("sitemap:")) errors.push("robots.txt must advertise the sitemap");
 
@@ -74,5 +75,5 @@ if (errors.length) {
   for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 } else {
-  console.log("UTILORA audit passed: 100 unique tools, 100 unique SEO descriptions/examples, matching canonical routes and sitemap entries, structured data, and execution paths detected.");
+  console.log("UTILORA audit passed: 100 unique tools, 100 unique SEO descriptions/examples, matching canonical routes and sitemap entries, WebApplication structured data, and execution paths detected.");
 }
