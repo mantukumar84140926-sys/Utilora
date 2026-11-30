@@ -31,14 +31,14 @@ try {
   }
 
   const cases = [
-    ["word-counter", "Hello world from Utilora", /2 words/i],
+    ["word-counter", "Hello world", /"Words": 2/i],
     ["case-converter", "hello utilora", /HELLO UTILORA/],
     ["json-formatter", '{"hello":"world"}', /"hello": "world"/],
     ["base64-encoder", "hello", /aGVsbG8=/],
     ["url-encoder", "hello world", /hello%20world/],
     ["percentage-calculator", "200, 10", /20/],
-    ["bmi-calculator", "70, 175", /22\.86/],
-    ["temperature-converter", "0", /32/],
+    ["bmi-calculator", "170, 65", /22\.5/i],
+    ["temperature-converter", "0, C", /32\.00/],
     ["scientific-calculator", "sqrt(81)", /9/],
     ["gst-calculator", "1000, 18", /1180/],
     ["profit-margin-calculator", "600, 900", /33\.33/],
