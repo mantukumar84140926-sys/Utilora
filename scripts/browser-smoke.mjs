@@ -610,6 +610,67 @@ try {
     if (!await page.getByRole("button", { name: "Merge PDFs" }).isDisabled()) throw new Error("Merge should be disabled without PDF files");
   });
 
+
+  // Verify the actual SEO landing pages linked by all 100 directory cards.
+  await special("all-100-tool-landing-pages", async () => {
+    for (const tool of tools) {
+      const response = await fetch(`${baseURL}/tools/${tool.slug}`, { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error(`${tool.slug} returned HTTP ${response.status}`);
+      const html = await response.text();
+      if (!html.includes(`<h1`) || !html.includes(tool.name) || !html.includes(`/?tool=${tool.slug}#toolbox`)) {
+        throw new Error(`${tool.slug} landing page is missing its title or interactive-tool link`);
+      }
+    }
+  });
+
+  // Exercise the real third-party endpoints from the CI runner, not mocked responses.
+  await special("live-frankfurter-service", async () => {
+    let lastError;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("https://api.frankfurter.dev/v2/rate/usd/eur", { signal: AbortSignal.timeout(12000) });
+        if (!response.ok) throw new Error(`Frankfurter HTTP ${response.status}`);
+        const data = await response.json();
+        if (data.base !== "USD" || data.quote !== "EUR" || typeof data.rate !== "number" || !Number.isFinite(data.rate) || data.rate <= 0) {
+          throw new Error("Frankfurter returned an invalid USD/EUR rate payload");
+        }
+        return;
+      } catch (error) { lastError = error; }
+    }
+    throw lastError || new Error("Frankfurter service unavailable");
+  });
+
+  await special("live-ipify-service", async () => {
+    let lastError;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(12000) });
+        if (!response.ok) throw new Error(`ipify HTTP ${response.status}`);
+        const data = await response.json();
+        const ipv4 = /^(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}$/;
+        const ipv6 = /^[0-9a-f:]+$/i;
+        if (typeof data.ip !== "string" || !(ipv4.test(data.ip) || (data.ip.includes(":") && ipv6.test(data.ip)))) {
+          throw new Error("ipify returned an invalid IP address");
+        }
+      } catch (error) { lastError = error; }
+      if (!lastError) return;
+    }
+    throw lastError || new Error("ipify service unavailable");
+  });
+
+  // Smoke the responsive layouts on a phone-sized viewport.
+  await special("mobile-responsive-tool-layouts", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const slug of ["word-counter", "currency-converter", "my-ip-address", "qr-code-generator", "wi-fi-qr-code-generator", "image-resizer", "merge-pdf", "pdf-compressor", "text-to-speech"]) {
+      await openTool(slug);
+      const heading = page.locator("#toolbox h2");
+      if (!(await heading.isVisible())) throw new Error(`${slug} heading is not visible on mobile`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+      if (overflow) throw new Error(`${slug} causes horizontal page overflow on mobile`);
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+  });
+
   console.log(checks.join("\n"));
   console.log(`\nPASSED CHECKS: ${checks.length}`);
   console.log(`FAILED CHECKS: ${failures.length}`);
