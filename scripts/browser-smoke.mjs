@@ -274,6 +274,12 @@ try {
   const pdfBytes = Buffer.from(await pdfDoc.save());
   const pdfFile = { name: "utilora-test.pdf", mimeType: "application/pdf", buffer: pdfBytes };
   const pdfFileTwo = { name: "utilora-test-two.pdf", mimeType: "application/pdf", buffer: pdfBytes };
+  const compressionDoc = await PDFDocument.create();
+  const compressionPage = compressionDoc.addPage([595.28, 841.89]);
+  const embeddedNoise = await compressionDoc.embedPng(Buffer.from(pngBase64, "base64"));
+  compressionPage.drawImage(embeddedNoise, { x: 0, y: 0, width: 595.28, height: 841.89 });
+  const compressionPdfBytes = Buffer.from(await compressionDoc.save());
+  const compressionPdfFile = { name: "utilora-compression-fixture.pdf", mimeType: "application/pdf", buffer: compressionPdfBytes };
 
   await special("image-resizer", async () => {
     await openTool("image-resizer");
@@ -420,21 +426,14 @@ try {
 
   await special("pdf-compressor-output-integrity", async () => {
     await openTool("pdf-compressor");
-    await page.locator('#toolbox input[type="file"]').setInputFiles(pdfFile);
+    await page.locator('#toolbox input[type="file"]').setInputFiles(compressionPdfFile);
     await page.locator("#toolbox select").selectOption("small");
     await page.getByRole("button", { name: "Compress PDF" }).click();
-    await page.waitForFunction(() => {
-      const text = document.querySelector("#toolbox")?.textContent || "";
-      return text.includes("PDF compressed successfully") || text.includes("did not get smaller");
-    }, null, { timeout: 20000 });
-    const downloadCount = await page.locator('#toolbox a[download]').count();
-    if (downloadCount) {
-      const output = await readDownload();
-      const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
-      if (parsed.getPageCount() !== 1 || output.type !== "application/pdf") throw new Error("Compressed PDF output is invalid");
-    } else if (!/did not get smaller/i.test(await page.locator("#toolbox").innerText())) {
-      throw new Error("Compression produced neither a valid file nor an honest no-size-reduction notice");
-    }
+    await page.getByText("PDF compressed successfully").waitFor({ state: "visible", timeout: 25000 });
+    const output = await readDownload();
+    const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
+    if (parsed.getPageCount() !== 1 || output.type !== "application/pdf") throw new Error("Compressed PDF output is invalid");
+    if (output.size >= compressionPdfBytes.length) throw new Error("PDF compressor reported success without reducing file size");
   });
 
   await special("pdf-to-jpg-output-integrity", async () => {
@@ -563,6 +562,29 @@ try {
     await page.getByRole("button", { name: "Speak text" }).click();
     const spoken = await page.evaluate(() => window.__utiloraSpokenText || "");
     if (spoken !== "Speech integration test") throw new Error("Browser speech engine was not called with the entered text");
+  });
+
+  // Verify that the live third-party endpoints also work from the actual browser UI (including CORS).
+  await special("currency-converter-live-browser-request", async () => {
+    await page.unroute("https://api.frankfurter.dev/v2/rate/**");
+    await openTool("currency-converter");
+    await page.locator('#toolbox input[type="number"]').fill("2");
+    await page.locator("#toolbox select").nth(0).selectOption("USD");
+    await page.locator("#toolbox select").nth(1).selectOption("EUR");
+    await page.getByText(/1 USD =/).waitFor({ state: "visible", timeout: 15000 });
+    const panel = await page.locator("#toolbox").innerText();
+    if (!/Rate date:/.test(panel) || !/USD/.test(panel) || !/EUR/.test(panel)) {
+      throw new Error("Currency converter did not show a live browser-fetched rate");
+    }
+  });
+
+  await special("public-ip-live-browser-request", async () => {
+    await page.unroute("https://api.ipify.org/**");
+    await openTool("my-ip-address");
+    await page.getByRole("button", { name: "Show my IP" }).click();
+    await page.getByText("Your public IP address", { exact: true }).waitFor({ state: "visible", timeout: 15000 });
+    const value = await page.locator("#toolbox .break-all").innerText();
+    if (!isIP(value.trim())) throw new Error("Browser IP lookup did not return a valid public IP address");
   });
 
   await special("qr-empty-input-validation", async () => {
