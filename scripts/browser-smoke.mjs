@@ -274,9 +274,27 @@ try {
   const pdfBytes = Buffer.from(await pdfDoc.save());
   const pdfFile = { name: "utilora-test.pdf", mimeType: "application/pdf", buffer: pdfBytes };
   const pdfFileTwo = { name: "utilora-test-two.pdf", mimeType: "application/pdf", buffer: pdfBytes };
+  const compressionPngBase64 = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 1024;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Could not create compression test image");
+    const pixels = context.createImageData(canvas.width, canvas.height);
+    let seed = 123456789;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      pixels.data[i] = seed & 255;
+      pixels.data[i + 1] = (seed >>> 8) & 255;
+      pixels.data[i + 2] = (seed >>> 16) & 255;
+      pixels.data[i + 3] = 255;
+    }
+    context.putImageData(pixels, 0, 0);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
   const compressionDoc = await PDFDocument.create();
   const compressionPage = compressionDoc.addPage([595.28, 841.89]);
-  const embeddedNoise = await compressionDoc.embedPng(Buffer.from(pngBase64, "base64"));
+  const embeddedNoise = await compressionDoc.embedPng(Buffer.from(compressionPngBase64, "base64"));
   compressionPage.drawImage(embeddedNoise, { x: 0, y: 0, width: 595.28, height: 841.89 });
   const compressionPdfBytes = Buffer.from(await compressionDoc.save());
   const compressionPdfFile = { name: "utilora-compression-fixture.pdf", mimeType: "application/pdf", buffer: compressionPdfBytes };
