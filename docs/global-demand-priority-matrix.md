@@ -28,7 +28,7 @@ Search volumes below are third-party monthly estimates from Toolseq's public cat
 | Image Compressor | ~3.8M | Implemented in draft | Keep; local Canvas conversion |
 | BMI Calculator | ~3.7M | Existing | Keep; clear informational caveat |
 | Tax Calculator | ~3.5M | Partial | Sales Tax, GST and VAT exist; country-specific tax calculators still need jurisdiction labels |
-| Mortgage Calculator | ~3.4M | Partial | Loan Payment Calculator exists; add mortgage-specific principal/interest/tax/insurance only if properly scoped |
+| Mortgage Calculator | ~3.4M | Implemented in draft | Dedicated mortgage estimate includes principal and interest, property tax and home insurance; excludes HOA, PMI, closing costs and rate changes |
 | Percentage Calculator | ~3.3M | Existing | Keep |
 | Split PDF | ~3.2M | Implemented in draft | Keep; selected-page extraction |
 | My IP Address | ~3.0M | Implemented in draft | Keep; disclose third-party ipify lookup |
