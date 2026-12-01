@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const siteUrl = "https://utilora-99y8.vercel.app";
@@ -49,6 +50,28 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          id="monetag-vignette-12391821"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: "(function(s){s.dataset.zone='12391821',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+          }}
+        />
+        <Script
+          id="monetag-push-notifications-12392046"
+          src="https://5gvci.com/act/files/tag.min.js?z=12392046"
+          strategy="afterInteractive"
+          data-cfasync="false"
+        />
+        <Script
+          id="monetag-inpage-push-12392042"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: "(function(s){s.dataset.zone='12392042',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
