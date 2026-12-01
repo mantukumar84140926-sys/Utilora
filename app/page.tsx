@@ -237,7 +237,7 @@ export default function Home(){
      <h1>Free online tools.<br/><span>Made for everyone.</span></h1>
      <p>Utilora brings free, easy-to-use tools for text, calculations, images, documents and everyday tasks into one place. Created by Ritesh Editz.</p>
      <div className="hero-search"><Search size={20}/><input value={query} onChange={e=>{setQuery(e.target.value);setCategory("All tools")}} placeholder="What would you like to do today?" aria-label="Search tools"/><span className="search-shortcut">⌘ / Ctrl K</span></div>
-     <div className="hero-quick"><span>QUICK ACCESS</span><button onClick={()=>openTool("Word Counter")}>Word count <ArrowRight size={12}/></button><button onClick={()=>openTool("JSON Formatter")}>Format JSON <ArrowRight size={12}/></button><button onClick={()=>openTool("Password Generator")}>Password <ArrowRight size={12}/></button></div>
+     <div className="hero-quick"><span>QUICK ACCESS</span><a href="/tools/word-counter">Word count <ArrowRight size={12}/></a><a href="/tools/json-formatter">Format JSON <ArrowRight size={12}/></a><a href="/tools/password-generator">Password <ArrowRight size={12}/></a></div>
      <div className="hero-trust"><span><ShieldCheck size={16}/> Private by design</span><span><Zap size={16}/> Instant results</span><span><Globe2 size={16}/> Free to use</span></div>
     </div>
     <div className="hero-art" aria-label="Illustration of the Utilora online tools workspace">
