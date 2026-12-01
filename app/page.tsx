@@ -134,7 +134,7 @@ function getProfessionalToolIcon(name:string):typeof Type{
  if(n.includes("time")||n.includes("clock")||n.includes("timestamp"))return Clock3;
  if(n.includes("color")||n.includes("rgb")||n.includes("contrast"))return Palette;
  if(n.includes("regex"))return Regex;
- if(n.includes("ip")||n.includes("network")||n.includes("subnet")||n.includes("mac address"))return Network;
+ if(n.includes("ip address")||n.startsWith("ipv")||n.includes("network")||n.includes("subnet")||n.includes("mac address"))return Network;
  if(n.includes("currency")||n.includes("profit")||n.includes("margin")||n.includes("interest")||n.includes("fuel cost"))return Coins;
  if(n.includes("tax")||n.includes("gst")||n.includes("vat")||n.includes("receipt")||n.includes("bill"))return Receipt;
  if(n.includes("fuel"))return Fuel;
