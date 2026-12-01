@@ -115,10 +115,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const tool = tools.find((item) => item.slug === slug);
   if (!tool) return { title: "Tool not found | Utilora" };
   return {
-    title: tool.name + " — Free Online Tool",
+    title: "Free " + tool.name + " Online — Utilora",
     description: tool.description + " Free to use in your browser with no sign-up.",
     alternates: { canonical: "/tools/" + tool.slug },
-    openGraph: { title: tool.name + " | Utilora", description: tool.description, type: "website" },
+    openGraph: { title: "Free " + tool.name + " Online | Utilora", description: tool.description, type: "website" },
   };
 }
 
@@ -139,18 +139,37 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     isAccessibleForFree: true,
     description: tool.description,
     url: siteUrl + "/tools/" + tool.slug,
+    inLanguage: "en",
+    featureList: [...tool.steps],
+    isPartOf: { "@type": "WebSite", name: "Utilora", url: siteUrl },
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: tool.category + " Tools", item: siteUrl + "/#toolbox" },
+      { "@type": "ListItem", position: 3, name: tool.name, item: siteUrl + "/tools/" + tool.slug },
+    ],
   };
 
   return (
     <main className="shell max-w-3xl py-14 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Link href="/" className="text-sm font-semibold text-green-700 hover:underline">← Back to Utilora</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <Link href="/" className="font-semibold text-green-700 hover:underline">Home</Link>
+        <span aria-hidden="true" className="mx-2">/</span>
+        <Link href="/#toolbox" className="font-semibold text-green-700 hover:underline">{tool.category} tools</Link>
+        <span aria-hidden="true" className="mx-2">/</span>
+        <span aria-current="page">{tool.name}</span>
+      </nav>
       <div className="mt-9 text-xs font-bold uppercase tracking-[.16em] text-green-700">{tool.category} tool · Free online utility</div>
       <h1 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">{tool.name}</h1>
       <p className="mt-5 text-lg leading-8 text-slate-600">{tool.description}</p>
       <div className="mt-8 rounded-2xl border border-green-100 bg-green-50 p-6">
         <h2 className="font-display text-xl font-bold">Open the {tool.name.toLowerCase()}</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-600">This utility runs in your browser. Open the interactive tool on Utilora to enter your values and copy the result.</p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">Open the interactive {tool.name.toLowerCase()} workspace to enter your values, follow the steps below and copy your result. {tool.description}</p>
         <Link href={"/?tool=" + tool.slug + "#toolbox"} className="primary mt-5 inline-flex items-center">Use this free tool <span aria-hidden="true" className="ml-2">→</span></Link>
       </div>
       <section className="mt-12">
