@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Search, Type, Code2, Calculator, ShieldCheck, Zap, FileText, Image as ImageIcon, LockKeyhole, X, Copy, Check, Globe2, Heart, CaseSensitive, TextCursorInput, FileJson, Binary, Link2, Percent, Scale, Wifi, QrCode, Hash, Timer, CalendarDays, Clock3, Palette, Regex, Fingerprint, Network, Coins, Receipt, Fuel, Ruler, Gauge, Database, ListOrdered, Volume2, Keyboard, Shuffle, Languages } from "lucide-react";
+import { ArrowRight, Search, Type, Code2, Calculator, ShieldCheck, Zap, FileText, Image as ImageIcon, LockKeyhole, X, Copy, Check, Globe2, Heart, CaseSensitive, FileJson, Binary, Link2, Percent, Scale, Wifi, QrCode, Timer, CalendarDays, Clock3, Palette, Regex, Fingerprint, Network, Coins, Receipt, Fuel, Ruler, Gauge, Database, ListOrdered, Volume2, Keyboard, Shuffle, Languages } from "lucide-react";
 
 type Tool = { name:string; description:string; category:string; icon:typeof Type; tag?:string };
 const tools:Tool[] = [
