@@ -23,3 +23,21 @@ header{height:74px;box-shadow:0 5px 24px rgba(17,45,32,.045)}header .shell{heigh
 @media(max-width:640px){.tool-detail-hero{grid-template-columns:1fr;gap:15px;padding:22px}.tool-detail-icon{width:62px;height:62px;border-radius:17px}.tool-launch-card{padding:22px}.result-panel{padding:13px}}
 
 .hero-quick a{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d1dfd5;font-size:10px;font-weight:600;padding:2px 0}.hero-quick a:hover{color:#b7ed72}
+
+/* Refined creator signature — a subtle premium detail using Utilora's existing green palette. */
+.creator-credit{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(183,237,114,.24);border-radius:999px;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(183,237,114,.08));color:#edf7ee;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.creator-credit-label{font-size:8px;font-weight:800;letter-spacing:1.45px;color:#b7ed72}
+.creator-credit strong{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:.15px;color:#fff}
+.creator-credit-spark{font-size:12px;color:#b7ed72;line-height:1}
+.hero-bottom-inner .creator-credit{margin-left:auto}
+.footer-credit{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.creator-credit-footer{padding:6px 10px;border-color:#dcebdd;background:linear-gradient(110deg,#f7fbf7,#edf6ed);box-shadow:0 3px 12px rgba(20,67,39,.05);color:#176f4d}
+.creator-credit-footer strong{color:#174b35}
+.creator-credit-footer .creator-credit-label{color:#548b43}
+.creator-credit-footer .creator-credit-spark{color:#6a9e42}
+.creator-credit-on-light{width:max-content;max-width:100%;flex-wrap:wrap;border-color:#dcebdd;background:linear-gradient(110deg,#f7fbf7,#edf6ed);box-shadow:0 4px 14px rgba(20,67,39,.045);color:#176f4d}
+.creator-credit-on-light strong{color:#174b35}
+.creator-credit-on-light .creator-credit-label{color:#548b43}
+.creator-credit-on-light .creator-credit-spark{color:#6a9e42}
+.creator-credit-note{font-size:10px;font-weight:500;color:#75877a;letter-spacing:0}
+@media(max-width:680px){.hero-bottom-inner .creator-credit{gap:6px;padding:6px 8px}.creator-credit-label{font-size:7px;letter-spacing:1px}.creator-credit strong{font-size:11px}.footer-credit{gap:7px}}
