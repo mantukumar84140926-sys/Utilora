@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, Database, FileCode, FileImage, FileJson, FileText, Fingerprint, Fuel, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, ShieldCheck, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, Code2, Database, FileImage, FileJson, FileText, Fingerprint, Fuel, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, ShieldCheck, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
 
 const toolIcons:Record<string,LucideIcon>={
  "word-counter":Type,"case-converter":CaseSensitive,"remove-line-breaks":ListOrdered,
