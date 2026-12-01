@@ -50,16 +50,23 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        {children}
+      <head>
         <Script
           id="monetag-vignette-12391821"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: "(function(s){s.dataset.zone='12391821',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
           }}
         />
-      </body>
+        <Script
+          id="monetag-inpage-push-12392042"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: "(function(s){s.dataset.zone='12392042',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+          }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
