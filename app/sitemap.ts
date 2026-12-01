@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const base = "https://utilora-ten.vercel.app";
+const base = "https://utilora-99y8.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
