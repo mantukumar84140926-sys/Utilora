@@ -6,6 +6,7 @@ const siteUrl = "https://utilora-99y8.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
   title: {
     default: "Utilora — Free Online Tools That Just Work",
     template: "%s | Utilora",
@@ -72,7 +73,34 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": siteUrl + "#organization",
+                  name: "Utilora",
+                  url: siteUrl,
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": siteUrl + "#website",
+                  name: "Utilora",
+                  url: siteUrl,
+                  description: "Free online tools for everyday tasks, calculations, text, images and documents.",
+                  inLanguage: "en",
+                  publisher: { "@id": siteUrl + "#organization" },
+                },
+              ],
+            }),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
