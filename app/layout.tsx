@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     "password generator",
     "online utilities",
   ],
+  verification: {
+    google: "4XhN_hykA2OUBKimMm8KYlwM-MkiY-Bxc_dWU4c-uKU",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Utilora — Free Online Tools",
-    description: "Simple, useful online tools. Free for everyone.",
+    description: "Simple, useful online tools.",
   },
   robots: { index: true, follow: true },
 };
