@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const siteUrl = "https://utilora-99y8.vercel.app";
@@ -49,7 +50,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script
+          id="monetag-vignette-12391821"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: "(function(s){s.dataset.zone='12391821',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+          }}
+        />
+      </body>
     </html>
   );
 }
