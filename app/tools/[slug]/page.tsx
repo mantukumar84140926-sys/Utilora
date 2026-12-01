@@ -116,7 +116,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!tool) return { title: "Tool not found | Utilora" };
   return {
     title: "Free " + tool.name + " Online",
-    description: tool.description + " Free to use in your browser with no sign-up.",
+    description: tool.description.length <= 155 ? tool.description : tool.description.slice(0, 152).replace(/\s+\S*$/, "") + "...",
     alternates: { canonical: "/tools/" + tool.slug },
     openGraph: { title: "Free " + tool.name + " Online | Utilora", description: tool.description, type: "website" },
   };
