@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, FileCode, FileImage, FileJson, FileText, Fingerprint, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, ShieldCheck, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, Database, FileCode, FileImage, FileJson, FileText, Fingerprint, Fuel, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, ShieldCheck, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
 
 const toolIcons:Record<string,LucideIcon>={
  "word-counter":Type,"case-converter":CaseSensitive,"remove-line-breaks":ListOrdered,
@@ -26,7 +26,7 @@ const toolIcons:Record<string,LucideIcon>={
  "speed-converter":Gauge,"random-number-generator":Hash,"random-team-generator":ListOrdered,
  "coin-flip":Coins,"dice-roller":Calculator,"text-to-speech":Type
 };
-function ToolIcon({slug}:{slug:string}){const Icon=toolIcons[slug]??Calculator;return <Icon size={30} strokeWidth={1.8} aria-hidden="true"/>;}
+function ToolIcon({slug}:{slug:string}){let Icon=toolIcons[slug];if(!Icon){if(/word|text|line|case|slug|hashtag/.test(slug))Icon=Type;else if(/json|xml|html|code|regex|binary|hex|unicode|base/.test(slug))Icon=Code2;else if(/image|jpg|pdf/.test(slug))Icon=ImageIcon;else if(/url|link/.test(slug))Icon=Link2;else if(/date|weekday|calendar|day/.test(slug))Icon=CalendarDays;else if(/time|clock|timer|duration/.test(slug))Icon=Clock;else if(/currency|profit|margin|interest|cost|price/.test(slug))Icon=Coins;else if(/tax|gst|vat|bill|tip|receipt/.test(slug))Icon=Receipt;else if(/ip|network|subnet|mac-address/.test(slug))Icon=Network;else if(/color|rgb|hex/.test(slug))Icon=Palette;else if(/password|security/.test(slug))Icon=LockKeyhole;else if(/qr/.test(slug))Icon=QrCode;else if(/wifi/.test(slug))Icon=Wifi;else if(/random|coin|dice/.test(slug))Icon=Zap;else if(/unit|length|weight|volume|area|speed/.test(slug))Icon=Ruler;else Icon=Calculator;}return <Icon size={30} strokeWidth={1.8} aria-hidden="true"/>;}
 
 const tools = [
   { slug:"word-counter", name:"Word Counter", description:"Count words, characters, sentences and estimated reading time in text.", category:"Text", example:"Paste an article, essay, email or social post to see its length at a glance.", steps:["Paste or type your text into the input area.","Review word, character and sentence counts.","Edit your text and watch the totals update."], guide:"Word counts can differ between apps because they may treat hyphens, apostrophes, symbols and languages differently. Use this counter as a consistent estimate while drafting essays, articles, reports, applications and social posts. Character totals are useful when a platform has a length limit, while estimated reading time is only a guide based on average reading speed. Always follow the counting rules of the publisher or form you are submitting to." },
