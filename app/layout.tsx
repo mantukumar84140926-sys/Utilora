@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   verification: {
     google: "4XhN_hykA2OUBKimMm8KYlwM-MkiY-Bxc_dWU4c-uKU",
   },
+  other: {
+    monetag: "d29feb3973569bd00b97e61e60ad7e58",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
