@@ -196,7 +196,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <div className="text-xs font-bold uppercase tracking-[.16em] text-green-700">{tool.category} · Free online tool</div>
           <h1 className="font-display mt-2 text-4xl font-bold tracking-tight md:text-5xl">{tool.name}</h1>
           <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">{tool.description}</p>
-          <p className="mt-3 text-xs font-semibold text-slate-500">Created by Ritesh Editz · Part of Utilora’s free online toolkit</p>
+          <p className="creator-credit creator-credit-on-light mt-4"><span className="creator-credit-label">CREATED BY</span><strong>Ritesh Editz</strong><span className="creator-credit-spark" aria-hidden="true">✦</span><span className="creator-credit-note">Part of Utilora’s free online toolkit</span></p>
         </div>
       </section>
       <section className="tool-launch-card mt-8">
