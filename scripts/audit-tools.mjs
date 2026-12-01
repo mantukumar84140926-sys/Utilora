@@ -8,7 +8,7 @@ const layoutPage = read("../app/layout.tsx");
 const robotsPage = read("../app/robots.ts");
 
 const homepageNames = [...homepage.matchAll(/\{name:"([^"]+)"/g)].map((match) => match[1]);
-const routeRecords = [...routePage.matchAll(/\{ slug:"([^"]+)", name:"([^"]+)", description:"([^"]+)", category:"([^"]+)", example:"([^"]+)", steps:\[([^\]]+)\] \}/g)];
+const routeRecords = [...routePage.matchAll(/\{ slug:"([^"]+)", name:"([^"]+)", description:"([^"]+)", category:"([^"]+)", example:"([^"]+)", steps:\[([^\]]+)\](?:, guide:"[^"]*")? \}/g)];
 const routeSlugs = routeRecords.map((match) => match[1]);
 const routeNames = routeRecords.map((match) => match[2]);
 const descriptions = routeRecords.map((match) => match[3]);
