@@ -59,6 +59,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <Script
+          id="monetag-push-notifications-12392046"
+          src="https://5gvci.com/act/files/tag.min.js?z=12392046"
+          strategy="afterInteractive"
+          data-cfasync="false"
+        />
+        <Script
           id="monetag-inpage-push-12392042"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
