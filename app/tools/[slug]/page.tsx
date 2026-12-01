@@ -1,6 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, FileCode, FileImage, FileJson, FileText, Fingerprint, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, ShieldCheck, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
+
+const toolIcons:Record<string,LucideIcon>={
+ "word-counter":Type,"case-converter":CaseSensitive,"remove-line-breaks":ListOrdered,
+ "json-formatter":FileJson,"json-minifier":Braces,"base64-encoder":Binary,
+ "binary-text-converter":Binary,"hex-text-converter":Hash,"url-encoder":Link2,
+ "url-slug-generator":Link2,"qr-code-generator":QrCode,"wi-fi-qr-code-generator":Wifi,
+ "percentage-calculator":Percent,"discount-calculator":Percent,"tip-calculator":Receipt,
+ "bmi-calculator":Scale,"password-generator":LockKeyhole,"uuid-generator":Fingerprint,
+ "typing-speed-test":Zap,"image-compressor":ImageIcon,"image-resizer":ImageIcon,
+ "image-format-converter":FileImage,"merge-pdf":FileText,"split-pdf":FileText,
+ "pdf-compressor":FileText,"pdf-to-jpg":FileImage,"jpg-to-pdf":FileImage,
+ "currency-converter":Coins,"gst-calculator":Receipt,"vat-calculator":Receipt,
+ "sales-tax-calculator":Receipt,"compound-interest-calculator":Coins,
+ "loan-payment-calculator":Calculator,"mortgage-calculator":Calculator,
+ "date-difference-calculator":CalendarDays,"weekday-finder":CalendarDays,
+ "online-timer":Timer,"online-stopwatch":Clock,"time-duration-calculator":Clock,
+ "unix-timestamp-converter":Clock,"world-clock":Globe2,"time-zone-converter":Globe2,
+ "color-contrast-checker":Palette,"rgb-to-hex-converter":Palette,"hex-to-rgb-converter":Palette,
+ "regex-tester":Regex,"ip-subnet-calculator":Network,"ipv4-address-validator":Network,
+ "ipv6-address-validator":Network,"my-ip-address":Globe2,"data-storage-converter":Database,
+ "fuel-cost-calculator":Fuel,"length-converter":Ruler,"weight-converter":Scale,
+ "speed-converter":Gauge,"random-number-generator":Hash,"random-team-generator":ListOrdered,
+ "coin-flip":Coins,"dice-roller":Calculator,"text-to-speech":Type
+};
+function ToolIcon({slug}:{slug:string}){const Icon=toolIcons[slug]??Calculator;return <Icon size={30} strokeWidth={1.8} aria-hidden="true"/>;}
 
 const tools = [
   { slug:"word-counter", name:"Word Counter", description:"Count words, characters, sentences and estimated reading time in text.", category:"Text", example:"Paste an article, essay, email or social post to see its length at a glance.", steps:["Paste or type your text into the input area.","Review word, character and sentence counts.","Edit your text and watch the totals update."], guide:"Word counts can differ between apps because they may treat hyphens, apostrophes, symbols and languages differently. Use this counter as a consistent estimate while drafting essays, articles, reports, applications and social posts. Character totals are useful when a platform has a length limit, while estimated reading time is only a guide based on average reading speed. Always follow the counting rules of the publisher or form you are submitting to." },
@@ -154,7 +180,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   };
 
   return (
-    <main className="shell max-w-3xl py-14 md:py-20">
+    <main className="shell max-w-4xl py-10 md:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
@@ -164,21 +190,28 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <span aria-hidden="true" className="mx-2">/</span>
         <span aria-current="page">{tool.name}</span>
       </nav>
-      <div className="mt-9 text-xs font-bold uppercase tracking-[.16em] text-green-700">{tool.category} tool · Free online utility</div>
-      <h1 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">{tool.name}</h1>
-      <p className="mt-5 text-lg leading-8 text-slate-600">{tool.description}</p>
-      <div className="mt-8 rounded-2xl border border-green-100 bg-green-50 p-6">
-        <h2 className="font-display text-xl font-bold">Open the {tool.name.toLowerCase()}</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Open the interactive {tool.name.toLowerCase()} workspace to enter your values, follow the steps below and copy your result. {tool.description}</p>
-        <Link href={"/?tool=" + tool.slug + "#toolbox"} className="primary mt-5 inline-flex items-center">Use this free tool <span aria-hidden="true" className="ml-2">→</span></Link>
-      </div>
+      <section className="tool-detail-hero mt-8">
+        <div className="tool-detail-icon"><ToolIcon slug={tool.slug}/></div>
+        <div className="min-w-0">
+          <div className="text-xs font-bold uppercase tracking-[.16em] text-green-700">{tool.category} · Free online tool</div>
+          <h1 className="font-display mt-2 text-4xl font-bold tracking-tight md:text-5xl">{tool.name}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">{tool.description}</p>
+          <p className="mt-3 text-xs font-semibold text-slate-500">Created by Ritesh Editz · Part of Utilora’s free online toolkit</p>
+        </div>
+      </section>
+      <section className="tool-launch-card mt-8">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-green-700"><ShieldCheck size={15}/> Free browser workspace</div>
+        <h2 className="font-display mt-3 text-2xl font-bold">Ready to use {tool.name}?</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">Open the dedicated workspace, enter your information and get a clear result. No account or installation required.</p>
+        <Link href={"/?tool=" + tool.slug + "#toolbox"} className="primary mt-5 inline-flex items-center">Open {tool.name} <ArrowRight size={16} className="ml-2"/></Link>
+      </section>
       <section className="mt-12">
         <h2 className="font-display text-2xl font-bold">How to use this tool</h2>
         <ol className="mt-5 list-decimal space-y-3 pl-6 leading-7 text-slate-600">
           {tool.steps.map((step) => <li key={step}>{step}</li>)}
         </ol>
       </section>
-      <section className="mt-10 rounded-2xl border border-slate-200 p-6">
+      <section className="tool-content-card mt-10 rounded-2xl border border-slate-200 p-6">
         <h2 className="font-display text-xl font-bold">Example</h2>
         <p className="mt-3 leading-7 text-slate-600">{tool.example}</p>
       </section>
@@ -196,7 +229,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <p className="mt-2 leading-7 text-slate-600">{privacyAnswer}</p>
       </section>
       {related.length > 0 && <section className="mt-12 border-t border-slate-200 pt-8"><h2 className="font-display text-2xl font-bold">Related free tools</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{related.map((item) => <li key={item.slug}><Link className="text-green-700 font-semibold hover:underline" href={"/tools/" + item.slug}>{item.name} →</Link><p className="mt-1 text-sm text-slate-500">{item.description}</p></li>)}</ul></section>}
-      <p className="mt-12 border-t border-slate-200 pt-6 text-sm leading-6 text-slate-500">Utilora tools are provided for general productivity and informational use. Verify important outputs independently.</p>
+      <p className="mt-12 border-t border-slate-200 pt-6 text-sm leading-6 text-slate-500">Utilora provides free online tools for everyday digital tasks. Created by Ritesh Editz. Verify important outputs independently.</p>
     </main>
   );
 }
