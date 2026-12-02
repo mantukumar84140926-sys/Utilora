@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
   title: {
-    default: "Utilora — Free Online Tools That Just Work",
+    default: "Free Online Tools for PDF, Images, Text & Calculators | Utilora",
     template: "%s | Utilora",
   },
   description:
-    "Free, easy-to-use online tools for text, developers, calculations and everyday tasks. Fast browser-based utilities with no sign-up required.",
+    "Use free online tools to create QR codes, compress PDFs and images, count words, format JSON, convert currencies and calculate. No sign-up required.",
   applicationName: "Utilora",
   verification: {
     google: "4XhN_hykA2OUBKimMm8KYlwM-MkiY-Bxc_dWU4c-uKU",
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Utilora",
-    title: "Utilora — Free Online Tools",
-    description: "Simple, useful online tools. Free for everyone.",
+    title: "Free Online Tools for PDF, Images, Text & Calculators | Utilora",
+    description: "Create QR codes, compress PDFs and images, count words, format JSON and convert currencies with free online tools. No sign-up required.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Utilora — Free Online Tools",
+    title: "Free Online Tools for PDF, Images, Text & Calculators | Utilora",
     description: "Simple, useful online tools.",
   },
   robots: { index: true, follow: true },
