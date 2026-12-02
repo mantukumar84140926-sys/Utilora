@@ -10,3 +10,34 @@ header{height:74px;box-shadow:0 5px 24px rgba(17,45,32,.045)}header .shell{heigh
 @media(max-width:900px){.hero-layout{grid-template-columns:1fr 1fr;gap:12px}.hero-copy h1{font-size:57px}.hero-art{transform:scale(.9);transform-origin:center right}.hero-trust{gap:14px}}
 @media(max-width:680px){.shell{width:min(100% - 34px,560px)}header{height:66px}.hero-layout{display:flex;flex-direction:column;align-items:stretch;padding-top:56px;padding-bottom:26px;gap:5px}.hero-copy h1{font-size:clamp(48px,13vw,62px);letter-spacing:-3px;margin:22px 0 16px}.hero-copy>p{font-size:13px;line-height:1.8}.hero-search{height:56px;padding:0 13px}.search-shortcut{display:none}.hero-quick{gap:10px}.hero-quick>span{width:100%;margin-bottom:1px}.hero-trust{margin-top:25px;gap:12px;font-size:9px}.hero-art{height:325px;transform:scale(.86);transform-origin:top center;margin:14px 0 -34px}.art-window{width:min(360px,88%)}.chip-fast{right:-2px;top:22px}.chip-private{left:-2px;bottom:25px}.art-sticker{right:3px;bottom:18px;width:59px;height:59px;font-size:21px}.hero-bottom-inner{height:46px;font-size:7px;gap:10px}.bottom-line{width:25px}.section{padding:55px 0}.tool-card{min-height:184px;padding:16px}.tool-card-title{font-size:14px}.tool-card-description{font-size:10px}.tool-card-bottom>span:first-child{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Premium tool detail and result surfaces — preserve the existing Utilora palette. */
+.tool-detail-hero{display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;align-items:start;padding:30px;border:1px solid #e3ece5;border-radius:24px;background:linear-gradient(135deg,#fbfdfb 0%,#f2f8f3 100%);box-shadow:0 16px 38px rgba(20,67,39,.055)}
+.tool-detail-icon{width:76px;height:76px;display:grid;place-items:center;border-radius:21px;background:#e2f2e6;color:#176f4d;border:1px solid #d2e8d8}
+.tool-launch-card{padding:28px;border:1px solid #d8e9dc;border-radius:22px;background:linear-gradient(135deg,#f2f8f3 0%,#eaf4ec 100%);box-shadow:0 14px 34px rgba(20,67,39,.055)}
+.tool-content-card{background:#fff;border-color:#e5ece6;box-shadow:0 8px 24px rgba(20,67,39,.035)}
+.result-panel{min-width:0;border:1px solid #e1ebe3;border-radius:18px;background:linear-gradient(145deg,#fbfdfb,#f4f8f5);padding:16px;box-shadow:0 12px 28px rgba(20,67,39,.045)}
+.result-output{display:block;min-height:190px!important;margin-top:12px;border-color:#dce8df!important;border-radius:14px!important;background:#fff!important;color:#1c3025!important;line-height:1.75!important;padding:16px!important;box-shadow:inset 0 1px 2px rgba(20,67,39,.025)}
+.result-panel .secondary{min-height:42px}
+@media(max-width:640px){.tool-detail-hero{grid-template-columns:1fr;gap:15px;padding:22px}.tool-detail-icon{width:62px;height:62px;border-radius:17px}.tool-launch-card{padding:22px}.result-panel{padding:13px}}
+
+.hero-quick a{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d1dfd5;font-size:10px;font-weight:600;padding:2px 0}.hero-quick a:hover{color:#b7ed72}
+
+/* Refined creator signature — a subtle premium detail using Utilora's existing green palette. */
+.creator-credit{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(183,237,114,.24);border-radius:999px;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(183,237,114,.08));color:#edf7ee;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.creator-credit-label{font-size:8px;font-weight:800;letter-spacing:1.45px;color:#b7ed72}
+.creator-credit strong{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:.15px;color:#fff}
+.creator-credit-spark{font-size:12px;color:#b7ed72;line-height:1}
+.hero-bottom-inner .creator-credit{margin-left:auto}
+.footer-credit{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.creator-credit-footer{padding:6px 10px;border-color:#dcebdd;background:linear-gradient(110deg,#f7fbf7,#edf6ed);box-shadow:0 3px 12px rgba(20,67,39,.05);color:#176f4d}
+.creator-credit-footer strong{color:#174b35}
+.creator-credit-footer .creator-credit-label{color:#548b43}
+.creator-credit-footer .creator-credit-spark{color:#6a9e42}
+.creator-credit-on-light{width:max-content;max-width:100%;flex-wrap:wrap;border-color:#dcebdd;background:linear-gradient(110deg,#f7fbf7,#edf6ed);box-shadow:0 4px 14px rgba(20,67,39,.045);color:#176f4d}
+.creator-credit-on-light strong{color:#174b35}
+.creator-credit-on-light .creator-credit-label{color:#548b43}
+.creator-credit-on-light .creator-credit-spark{color:#6a9e42}
+.creator-credit-note{font-size:10px;font-weight:500;color:#75877a;letter-spacing:0}
+@media(max-width:680px){.hero-bottom-inner .creator-credit{gap:6px;padding:6px 8px}.creator-credit-label{font-size:7px;letter-spacing:1px}.creator-credit strong{font-size:11px}.footer-credit{gap:7px}}

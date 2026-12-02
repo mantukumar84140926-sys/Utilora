@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const homepage = read("../app/page.tsx");
+const homepage = read("../components/UtiloraApp.tsx");
 const routePage = read("../app/tools/[slug]/page.tsx");
 const sitemapPage = read("../app/sitemap.ts");
 const layoutPage = read("../app/layout.tsx");
@@ -25,7 +25,7 @@ const missingSitemap = routeSlugs.filter((slug) => !sitemapSlugs.includes(slug))
 const missingHomepageNames = routeNames.filter((name) => !homepageNames.includes(name));
 const missingRouteNames = homepageNames.filter((name) => !routeNames.includes(name));
 
-const homeStart = homepage.indexOf("export default function Home()");
+const homeStart = homepage.indexOf("export default function UtiloraApp(");
 const homeEnd = homepage.indexOf('  <section id="about"', homeStart);
 const workspace = homepage.slice(homeStart, homeEnd < 0 ? undefined : homeEnd);
 const executionStart = homepage.indexOf("function runAdditionalTool");
