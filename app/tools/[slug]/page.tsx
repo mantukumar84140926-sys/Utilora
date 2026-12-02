@@ -199,12 +199,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <p className="creator-credit creator-credit-on-light mt-4"><span className="creator-credit-label">CREATED BY</span><strong>Ritesh Editz</strong><span className="creator-credit-spark" aria-hidden="true">✦</span><span className="creator-credit-note">Part of Utilora’s free online toolkit</span></p>
         </div>
       </section>
-      <section className="tool-launch-card mt-8">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-green-700"><ShieldCheck size={15}/> Free browser workspace</div>
-        <h2 className="font-display mt-3 text-2xl font-bold">Ready to use {tool.name}?</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">Open the dedicated workspace, enter your information and get a clear result. No account or installation required.</p>
-        <Link href={"/?tool=" + tool.slug + "#toolbox"} className="primary mt-5 inline-flex items-center">Open {tool.name} <ArrowRight size={16} className="ml-2"/></Link>
-      </section>
+      <section className="mt-8"><UtiloraApp initialTool={tool.slug} workspaceOnly /></section>
       <section className="mt-12">
         <h2 className="font-display text-2xl font-bold">How to use this tool</h2>
         <ol className="mt-5 list-decimal space-y-3 pl-6 leading-7 text-slate-600">
