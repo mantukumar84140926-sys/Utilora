@@ -14,17 +14,6 @@ export const metadata: Metadata = {
   description:
     "Free, easy-to-use online tools for text, developers, calculations and everyday tasks. Fast browser-based utilities with no sign-up required.",
   applicationName: "Utilora",
-  keywords: [
-    "free online tools",
-    "text tools",
-    "word counter",
-    "JSON formatter",
-    "Base64 encoder",
-    "URL encoder",
-    "percentage calculator",
-    "password generator",
-    "online utilities",
-  ],
   verification: {
     google: "4XhN_hykA2OUBKimMm8KYlwM-MkiY-Bxc_dWU4c-uKU",
   },
@@ -85,6 +74,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   "@id": siteUrl + "#organization",
                   name: "Utilora",
                   url: siteUrl,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: siteUrl + "/icon.svg",
+                  },
                 },
                 {
                   "@type": "WebSite",
