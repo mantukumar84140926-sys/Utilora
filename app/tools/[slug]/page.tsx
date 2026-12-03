@@ -173,6 +173,48 @@ const toolFaqs: Record<string, { question: string; answer: string }[]> = {
     { question: "Which image formats are supported?", answer: "You can choose JPG, PNG or WebP images smaller than 20 MB. The compressor creates a WebP result that you can review and download." },
     { question: "Are my images uploaded?", answer: "Image compression runs locally in your browser. Compare the output visually at its intended display size before replacing or sharing the original." },
   ],
+
+  "json-formatter": [
+    { question: "What JSON syntax does the formatter accept?", answer: "Paste a complete JSON value with double-quoted property names and strings, valid commas, and matching braces or brackets. JavaScript object literals with comments or trailing commas are not valid JSON." },
+    { question: "Does formatting change the data?", answer: "Formatting adds readable indentation and whitespace; it does not rename fields or change valid JSON values. Check the result in the application or API that will consume it." },
+  ],
+  "image-resizer": [
+    { question: "Which image formats can I resize?", answer: "The resizer accepts JPG, PNG and WebP images. Choose the dimensions you need, then review the output before using it in a design or publishing workflow." },
+    { question: "Are my images uploaded for resizing?", answer: "Image resizing is processed locally in your browser. Keep the original file as a backup and check the resized image for sharpness and aspect ratio." },
+  ],
+  "split-pdf": [
+    { question: "Can I extract selected pages from a PDF?", answer: "Yes. Select the pages you want to keep and create a separate PDF containing that selection. Check the page order and content in the downloaded document." },
+    { question: "Are my PDF pages uploaded?", answer: "The split operation runs locally in your browser. Processing time depends on the PDF size and your device, so keep the original document until you have checked the result." },
+  ],
+  "pdf-to-jpg": [
+    { question: "Can I convert more than one PDF page?", answer: "You can convert selected PDF pages into image files in your browser. Review the page selection and image output before sharing or printing the files." },
+    { question: "Are PDF files sent to a server?", answer: "The conversion runs in your browser and the files stay on your device. Large or complex documents may take longer to render, depending on your device." },
+  ],
+  "regex-tester": [
+    { question: "Which regular expression syntax does the tester use?", answer: "The tester evaluates JavaScript regular expressions, so syntax and flags follow the JavaScript RegExp engine. A pattern supported by another language may behave differently here." },
+    { question: "What can I inspect in a match?", answer: "Test your pattern against sample text to inspect matching strings and capture groups. Try edge cases and representative input before relying on a pattern in production code." },
+  ],
+  "url-encoder": [
+    { question: "Should I encode a whole URL or just a parameter?", answer: "Usually encode the individual query parameter value, not the complete URL. Encoding separators such as ?, & and = can change how the browser interprets the address." },
+    { question: "Does URL encoding encrypt information?", answer: "No. Percent-encoding makes reserved characters safe to include in URL components; it does not hide or protect the information. Do not put secrets in a URL." },
+  ],
+  "case-converter": [
+    { question: "Which text cases can I convert between?", answer: "Use the converter to change text to uppercase, lowercase, title case or sentence case. Review names, acronyms and product codes because automatic capitalization may not match every style guide." },
+    { question: "Will converting case change the words?", answer: "The converter changes letter capitalization rather than rewriting the text. Keep a copy of the original if the exact capitalization of identifiers or codes matters." },
+  ],
+  "temperature-converter": [
+    { question: "Which temperature scales are supported?", answer: "The converter changes values between Celsius and Fahrenheit. Check which scale your source value uses before converting it." },
+    { question: "What is the Celsius-to-Fahrenheit formula?", answer: "Multiply a Celsius value by 9/5 and add 32 to get Fahrenheit. To convert Fahrenheit to Celsius, subtract 32 and multiply by 5/9." },
+  ],
+  "word-frequency-counter": [
+    { question: "What does word frequency show?", answer: "It counts repeated words in the text and sorts the most frequent terms to the top. Use the results to spot repetition or review vocabulary in a draft." },
+    { question: "Can frequency counts explain search rankings?", answer: "No. A word count is a text-analysis aid, not an SEO score or ranking factor. Write naturally for readers and use the report only to review repetition and wording." },
+  ],
+  "typing-speed-test": [
+    { question: "How is typing speed measured?", answer: "The test reports words per minute (WPM) and typing accuracy over a 60-second session. Results can vary with the passage, keyboard and device." },
+    { question: "Should I focus on speed or accuracy?", answer: "Build accuracy first, then increase speed gradually. Repeat tests under similar conditions to compare progress rather than treating one result as a permanent skill rating." },
+  ],
+
 };
 
 
