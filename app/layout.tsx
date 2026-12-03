@@ -29,9 +29,11 @@ export const metadata: Metadata = {
     title: "Free Online Tools for PDF, Images, Text & Calculators | Utilora",
     description: "Create QR codes, compress PDFs and images, count words, format JSON and convert currencies with free online tools. No sign-up required.",
     locale: "en_US",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Utilora free online tools" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/opengraph-image"],
     title: "Free Online Tools for PDF, Images, Text & Calculators | Utilora",
     description: "Simple, useful online tools.",
   },
