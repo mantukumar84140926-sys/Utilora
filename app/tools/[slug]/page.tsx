@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import UtiloraApp from "../../../components/UtiloraApp";
+import { toolGuides } from "../tool-guides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Binary, Braces, Calculator, CalendarDays, CaseSensitive, Clock, Coins, Code2, Database, FileImage, FileJson, FileText, Fingerprint, Fuel, Gauge, Globe2, Hash, Image as ImageIcon, Link2, ListOrdered, LockKeyhole, Network, Palette, Percent, QrCode, Receipt, Regex, Ruler, Scale, Timer, Type, Wifi, Zap, type LucideIcon } from "lucide-react";
@@ -302,9 +303,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <h2 className="font-display text-xl font-bold">Example</h2>
         <p className="mt-3 leading-7 text-slate-600">{tool.example}</p>
       </section>
-      {"guide" in tool && <section className="mt-10 rounded-2xl border border-slate-200 p-6">
+      {(("guide" in tool && tool.guide) || toolGuides[tool.slug]) && <section className="mt-10 rounded-2xl border border-slate-200 p-6">
         <h2 className="font-display text-xl font-bold">Practical tips and things to know</h2>
-        <p className="mt-3 leading-7 text-slate-600">{tool.guide}</p>
+        <p className="mt-3 leading-7 text-slate-600">{"guide" in tool && tool.guide ? tool.guide : toolGuides[tool.slug]}</p>
       </section>}
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold">Frequently asked questions</h2>
