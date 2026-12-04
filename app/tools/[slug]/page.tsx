@@ -286,15 +286,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     featureList: [...tool.steps],
     isPartOf: { "@type": "WebSite", name: "Utilora", url: siteUrl },
   };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: visibleFaqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -309,7 +300,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <main className="shell max-w-4xl py-10 md:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
         <Link href="/" className="font-semibold text-green-700 hover:underline">Home</Link>
         <span aria-hidden="true" className="mx-2">/</span>
