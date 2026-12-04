@@ -41,3 +41,17 @@ header{height:74px;box-shadow:0 5px 24px rgba(17,45,32,.045)}header .shell{heigh
 .creator-credit-on-light .creator-credit-spark{color:#6a9e42}
 .creator-credit-note{font-size:10px;font-weight:500;color:#75877a;letter-spacing:0}
 @media(max-width:680px){.hero-bottom-inner .creator-credit{gap:6px;padding:6px 8px}.creator-credit-label{font-size:7px;letter-spacing:1px}.creator-credit strong{font-size:11px}.footer-credit{gap:7px}}
+
+
+/* WCAG AA contrast refinements for secondary text on light surfaces. */
+.search-shortcut{color:#536157}
+.art-greeting{color:#536157}
+.art-searchline{color:#536157}
+.art-mini-grid small{color:#536157}
+.float-chip small{color:#536157}
+.muted{color:#536157!important}
+.creator-credit-footer .creator-credit-label,
+.creator-credit-on-light .creator-credit-label{color:#426b35}
+
+/* Keep decorative hero artwork from creating page-level horizontal scroll on phones. */
+html,body{overflow-x:clip}
