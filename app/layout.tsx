@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 
 const siteUrl = "https://utilora-99y8.vercel.app";
-const gaMeasurementId = "G-665GYFXEE3";
+const gaMeasurementId = "G-29T0HJ4D16";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
