@@ -248,6 +248,31 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
   const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : tool.slug === "my-ip-address" ? "Selecting the lookup sends a request to ipify, which necessarily sees your public IP address. Utilora does not receive or store the address." : tool.slug === "text-to-speech" ? "Your text is passed to your browser or device speech engine. Voice availability and processing depend on that browser and device; do not use sensitive text." : "The current interactive utility is designed to process its input in your browser. Avoid entering sensitive information into any online tool.";
   const siteUrl = "https://utilora-99y8.vercel.app";
+  const specificFaqs = toolFaqs[tool.slug] ?? [
+    {
+      question: `What can I use the ${tool.name.toLowerCase()} for?`,
+      answer: `${tool.description} ${tool.example}`,
+    },
+    {
+      question: `How do I use the ${tool.name.toLowerCase()}?`,
+      answer: tool.steps.join(" "),
+    },
+  ];
+  const visibleFaqs = [
+    {
+      question: `Is the ${tool.name.toLowerCase()} free?`,
+      answer: "Yes. Utilora provides this tool free to use and does not require an account.",
+    },
+    {
+      question: "Do I need to install anything?",
+      answer: "No installation is required. Use a modern web browser on a phone, tablet or computer.",
+    },
+    {
+      question: "Is my input uploaded?",
+      answer: privacyAnswer,
+    },
+    ...specificFaqs,
+  ];
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -309,13 +334,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </section>}
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold">Frequently asked questions</h2>
-        <h3 className="mt-6 font-bold">Is the {tool.name.toLowerCase()} free?</h3>
-        <p className="mt-2 leading-7 text-slate-600">Yes. Utilora provides this tool free to use and does not require an account.</p>
-        <h3 className="mt-6 font-bold">Do I need to install anything?</h3>
-        <p className="mt-2 leading-7 text-slate-600">No installation is required. Use a modern web browser on a phone, tablet or computer.</p>
-        <h3 className="mt-6 font-bold">Is my input uploaded?</h3>
-        <p className="mt-2 leading-7 text-slate-600">{privacyAnswer}</p>
-        {(toolFaqs[tool.slug] ?? []).map((faq) => (
+        {visibleFaqs.map((faq) => (
           <div key={faq.question}>
             <h3 className="mt-6 font-bold">{faq.question}</h3>
             <p className="mt-2 leading-7 text-slate-600">{faq.answer}</p>
