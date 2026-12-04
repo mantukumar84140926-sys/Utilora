@@ -287,6 +287,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <div className="text-xs font-bold uppercase tracking-[.16em] text-green-700">{tool.category} · Free online tool</div>
           <h1 className="font-display mt-2 text-4xl font-bold tracking-tight md:text-5xl">{tool.name}</h1>
           <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">{tool.description}</p>
+          <Link href={"/?tool="+tool.slug+"#toolbox"} className="primary mt-5 inline-flex items-center">Open interactive tool</Link>
           <p className="creator-credit creator-credit-on-light mt-4"><span className="creator-credit-label">CREATED BY</span><strong>Ritesh Editz</strong><span className="creator-credit-spark" aria-hidden="true">✦</span><span className="creator-credit-note">Part of Utilora’s free online toolkit</span></p>
         </div>
       </section>
