@@ -96,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   url: siteUrl,
                   logo: {
                     "@type": "ImageObject",
-                    url: siteUrl + "/icon.svg",
+                    url: siteUrl + "/logo.svg",
                   },
                 },
                 {

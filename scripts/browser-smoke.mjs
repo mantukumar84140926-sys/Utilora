@@ -325,7 +325,7 @@ try {
   await special("jpg-to-pdf", async () => {
     await openTool("jpg-to-pdf");
     await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
-    await page.getByRole("button", { name: "Convert to PDF" }).click();
+    await page.locator("#toolbox").getByRole("button", { name: "Convert to PDF", exact: true }).click();
     await page.getByText("PDF ready").waitFor({ state: "visible", timeout: 15000 });
   });
   await special("merge-pdf", async () => {
@@ -414,7 +414,7 @@ try {
   await special("jpg-to-pdf-output-integrity", async () => {
     await openTool("jpg-to-pdf");
     await page.locator('#toolbox input[type="file"]').setInputFiles(imageFile);
-    await page.getByRole("button", { name: "Convert to PDF" }).click();
+    await page.locator("#toolbox").getByRole("button", { name: "Convert to PDF", exact: true }).click();
     await page.getByText("PDF ready").waitFor({ state: "visible", timeout: 15000 });
     const output = await readDownload();
     const parsed = await PDFDocument.load(Buffer.from(output.base64, "base64"));
