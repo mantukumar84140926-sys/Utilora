@@ -216,6 +216,66 @@ const toolFaqs: Record<string, { question: string; answer: string }[]> = {
     { question: "Should I focus on speed or accuracy?", answer: "Build accuracy first, then increase speed gradually. Repeat tests under similar conditions to compare progress rather than treating one result as a permanent skill rating." },
   ],
 
+  "percentage-calculator": [
+    { question: "How do I calculate a percentage of a number?", answer: "Multiply the number by the percentage and divide by 100. For example, 15% of 240 is 36. Enter the percentage first and the total second." },
+    { question: "Can I use this to calculate percentage increase or decrease?", answer: "This tool calculates a percentage of a value. To compare an old value with a new one, use a percentage-change calculation and keep the original value as the baseline." },
+  ],
+  "bmi-calculator": [
+    { question: "How is adult BMI calculated?", answer: "BMI is weight in kilograms divided by height in metres squared. This calculator accepts centimetres and kilograms and returns a broad adult screening estimate." },
+    { question: "Can BMI diagnose whether someone is healthy?", answer: "No. BMI is a screening measure, not a diagnosis or a direct measure of body fat. It is not interpreted the same way for children and teenagers, and individual health context matters." },
+  ],
+  "age-calculator": [
+    { question: "How does the age calculator count years, months and days?", answer: "It compares the entered birth date with today's calendar date and reports the elapsed calendar years, months and days rather than dividing total days by 365." },
+    { question: "Which date format should I enter?", answer: "Use YYYY-MM-DD, such as 2000-05-17. This year-month-day format avoids confusion between regional day-first and month-first date formats." },
+  ],
+  "discount-calculator": [
+    { question: "How do I calculate the sale price after a discount?", answer: "Enter the original price and discount percentage. The calculator shows the amount saved and subtracts it from the original price to estimate the sale price." },
+    { question: "Does the result include tax or delivery fees?", answer: "No. The displayed discounted price is before any additional tax, shipping, service charge or retailer-specific checkout adjustment. Check the final price with the seller." },
+  ],
+  "tip-calculator": [
+    { question: "How is the tip amount calculated?", answer: "The tip is the bill amount multiplied by the tip percentage and divided by 100. The total adds that tip to the entered bill amount." },
+    { question: "Can I split the bill between several people?", answer: "This calculator returns the tip and total for the bill. To split it, divide the final total by the number of people and agree whether taxes or service charges are included in the tip base." },
+  ],
+  "compound-interest-calculator": [
+    { question: "What does compounding frequency change?", answer: "Compounding frequency controls how often interest is added to the balance. With the same stated annual rate and term, more frequent compounding can produce a different estimated ending balance." },
+    { question: "Does the estimate include deposits, fees or taxes?", answer: "The estimate uses the entered principal, annual rate, duration and compounding frequency. It does not account for additional deposits, withdrawals, fees or taxes unless those are separately included." },
+  ],
+  "loan-payment-calculator": [
+    { question: "What information is needed to estimate a monthly loan payment?", answer: "Enter the amount borrowed, annual interest rate and repayment term in years. The calculator estimates a regular payment and the total interest under those assumptions." },
+    { question: "Will this match the lender's final repayment schedule?", answer: "Not necessarily. The estimate may exclude fees, insurance, taxes, variable-rate changes and lender-specific rounding. Compare it with the official repayment schedule before making a borrowing decision." },
+  ],
+  "mortgage-calculator": [
+    { question: "Which costs are included in the mortgage estimate?", answer: "The estimate includes monthly principal and interest, plus optional annual property tax and home insurance when entered. It excludes costs such as HOA fees, mortgage insurance and closing costs." },
+    { question: "Is the mortgage payment guaranteed to stay the same?", answer: "No. The estimate assumes the entered loan terms and rate. Adjustable rates, escrow changes, fees and lender rules can change the actual payment over time." },
+  ],
+  "json-minifier": [
+    { question: "Does minifying JSON change its values?", answer: "For valid JSON, minification removes unnecessary whitespace while preserving the data structure and values. It does not validate the document against an API or application schema." },
+    { question: "Is minified JSON the same as compressed JSON?", answer: "No. Minification removes formatting whitespace; transport compression such as gzip or Brotli is a separate process that can reduce the transmitted byte size further." },
+  ],
+  "url-slug-generator": [
+    { question: "What makes a good URL slug?", answer: "Use a short, readable phrase that clearly describes the page, with lowercase words separated by hyphens. Avoid unnecessary filler and details likely to become outdated." },
+    { question: "Can I change a slug after publishing a page?", answer: "You can, but changing a live URL may break existing links. Add a permanent redirect from the old address, update internal links and canonical references, and refresh the sitemap." },
+  ],
+  "html-entity-decoder": [
+    { question: "What is an HTML entity?", answer: "An HTML entity is a character reference used to represent reserved characters or symbols in markup. Examples include &amp; for an ampersand and &lt; for a less-than sign." },
+    { question: "Is decoded text safe to insert directly into a web page?", answer: "Not automatically. If decoded text is inserted as HTML, treat it as untrusted input and escape or safely render it to prevent markup injection and cross-site scripting." },
+  ],
+  "random-number-generator": [
+    { question: "Are the minimum and maximum values included?", answer: "Yes. The tool generates a whole number within the entered inclusive range, so either endpoint can be returned." },
+    { question: "Can I use the result for a lottery or security decision?", answer: "Use this tool for casual choices, examples and testing. Regulated drawings, audits and security-sensitive selections may require a documented and independently reviewed randomization process." },
+  ],
+  "date-difference-calculator": [
+    { question: "Does the date difference include both start and end dates?", answer: "The result is the elapsed calendar-day difference between the two dates; it does not automatically count both endpoints as inclusive days." },
+    { question: "Which date format is accepted?", answer: "Enter each date in YYYY-MM-DD format. For contracts, billing or official deadlines, confirm whether the applicable rule counts the first day, last day, weekends or public holidays." },
+  ],
+  "hashtag-extractor": [
+    { question: "Does the extractor keep duplicate hashtags?", answer: "It extracts unique hashtags, preserving their original spelling. Repeated uses of the same hashtag are not listed as separate entries." },
+    { question: "Can it extract hashtags written in non-English scripts?", answer: "The tool supports Unicode letters and numbers, so hashtags can include many non-English characters. Review the output for platform-specific formatting and spelling." },
+  ],
+  "number-to-words-converter": [
+    { question: "What number range is supported?", answer: "The converter accepts whole numbers from 0 to 999,999,999 and writes the result in English words." },
+    { question: "Can I convert decimals or negative amounts?", answer: "No. The current tool is for whole numbers in its supported range; decimals, negative values and larger numbers are not accepted." },
+  ],
 };
 
 
