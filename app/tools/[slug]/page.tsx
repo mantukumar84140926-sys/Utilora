@@ -351,7 +351,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: tool.category + " Tools", item: siteUrl + "/#toolbox" },
+      { "@type": "ListItem", position: 2, name: tool.category + " Tools", item: siteUrl + "/categories/" + tool.category.toLowerCase() },
       { "@type": "ListItem", position: 3, name: tool.name, item: siteUrl + "/tools/" + tool.slug },
     ],
   };
@@ -363,7 +363,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
         <Link href="/" className="font-semibold text-green-700 hover:underline">Home</Link>
         <span aria-hidden="true" className="mx-2">/</span>
-        <Link href="/#toolbox" className="font-semibold text-green-700 hover:underline">{tool.category} tools</Link>
+        <Link href={"/categories/" + tool.category.toLowerCase()} className="font-semibold text-green-700 hover:underline">{tool.category} tools</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         <span aria-current="page">{tool.name}</span>
       </nav>
