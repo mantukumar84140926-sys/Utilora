@@ -357,7 +357,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   };
 
   return (
-    <main className="shell max-w-4xl py-10 md:py-14">
+    <main id="main-content" tabIndex={-1} className="shell max-w-4xl py-10 md:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
