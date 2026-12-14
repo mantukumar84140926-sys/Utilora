@@ -152,3 +152,50 @@ async function runAudit() {
         searchConsole = analytics;
         inspections = await Promise.all([...urls.slice(0, 3), ...urls.filter((url) => new URL(url).pathname.startsWith("/tools/")).slice(0, 7)].map((url) => inspectUrl(token, url)));
         for (const item of inspections) { if (item.verdict && item.verdict !== "PASS") issues.push(`Google index status ${item.verdict}: ${item.url}`); if (item.error) googleError = item.error; }
+
+
+  return {
+    checkedAt: new Date().toISOString(),
+    site: SITE_URL,
+    summary: {
+      pagesSampled: pages.length,
+      issuesFound: issues.length,
+      inspectedUrls: inspections.length,
+    },
+    sitemap: { status: sitemapResponse.status, urlsFound: urls.length },
+    robots: {
+      status: robotsResponse.status,
+      sitemapAdvertised: /(?:^|\\n)\\s*sitemap:/i.test(robots),
+      siteWideDisallow: /^\\s*disallow:\\s*\\/\\s*(?:#.*)?$/im.test(robots),
+    },
+    pages,
+    searchConsole,
+    googleConfigured,
+    googleError,
+    issues,
+    inspections,
+  };
+}
+
+async function handleAudit(request: NextRequest) {
+  if (!authorized(request)) {
+    return NextResponse.json({ error: "Unauthorized. Provide the SEO Autopilot key." }, { status: 401 });
+  }
+  try {
+    const report = await runAudit();
+    return NextResponse.json(report, {
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "SEO audit failed";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  return handleAudit(request);
+}
+
+export async function GET(request: NextRequest) {
+  return handleAudit(request);
+}
