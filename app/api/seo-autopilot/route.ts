@@ -109,7 +109,7 @@ async function runAudit() {
   });
   if (!urls.length) issues.push("No same-origin URLs were found in sitemap.xml");
 
-  const sample = urls.slice(0, 12);
+  const toolUrls = urls.filter((url) => new URL(url).pathname.startsWith("/tools/"));\n  const sample = [...urls.slice(0, 3), ...toolUrls.slice(0, 9)];
   const pages = await Promise.all(sample.map(async (url) => {
     try {
       const response = await fetch(url, { cache: "no-store", redirect: "follow" });
@@ -149,5 +149,5 @@ async function runAudit() {
           return null;
         });
         searchConsole = analytics;
-        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));
+        inspections = await Promise.all([...urls.slice(0, 3), ...urls.filter((url) => new URL(url).pathname.startsWith("/tools/")).slice(0, 7)].map((url) => inspectUrl(token, url)));
         for (const item of inspections) { if (item.verdict && item.verdict !== "PASS") issues.push(`Google index status ${item.verdict}: ${item.url}`); if (item.error) googleError = item.error; }
