@@ -66,8 +66,8 @@ async function getSearchConsoleReport(token: string) {
     period: `${date(start)} to ${date(end)}`,
     clicks: rows.reduce((sum, row) => sum + (row.clicks || 0), 0),
     impressions: rows.reduce((sum, row) => sum + (row.impressions || 0), 0),
-    averageCtr: rows.length ? rows.reduce((sum, row) => sum + (row.ctr || 0), 0) / rows.length : 0,
-    averagePosition: rows.length ? rows.reduce((sum, row) => sum + (row.position || 0), 0) / rows.length : 0,
+    averageCtr: rows.reduce((sum, row) => sum + (row.clicks || 0), 0) / Math.max(1, rows.reduce((sum, row) => sum + (row.impressions || 0), 0)),
+    averagePosition: rows.reduce((sum, row) => sum + (row.position || 0) * (row.impressions || 0), 0) / Math.max(1, rows.reduce((sum, row) => sum + (row.impressions || 0), 0)),
   };
 }
 
@@ -101,7 +101,7 @@ async function runAudit() {
   if (!sitemapResponse.ok) issues.push(`sitemap.xml returned HTTP ${sitemapResponse.status}`);
   const robots = robotsResponse.ok ? await robotsResponse.text() : "";
   const sitemap = sitemapResponse.ok ? await sitemapResponse.text() : "";
-  if (robots && /^\\s*disallow:\\s*\\/\\s*(?:#.*)?$/im.test(robots)) issues.push("robots.txt contains a site-wide Disallow rule");
+  if (robots && /^\s*disallow:\s*\/\s*(?:#.*)?$/im.test(robots)) issues.push("robots.txt contains a site-wide Disallow rule");
   if (sitemap && !robots.toLowerCase().includes("sitemap:")) issues.push("robots.txt does not advertise the XML sitemap");
 
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1].trim()).filter((url) => {
@@ -149,4 +149,4 @@ async function runAudit() {
           return null;
         });
         searchConsole = analytics;
-        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));
+        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));\n        for (const item of inspections) { if (item.verdict && item.verdict !== "PASS") issues.push(`Google index status ${item.verdict}: ${item.url}`); if (item.error) googleError = item.error; }
