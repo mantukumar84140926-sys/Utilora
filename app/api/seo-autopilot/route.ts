@@ -149,4 +149,5 @@ async function runAudit() {
           return null;
         });
         searchConsole = analytics;
-        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));\n        for (const item of inspections) { if (item.verdict && item.verdict !== "PASS") issues.push(`Google index status ${item.verdict}: ${item.url}`); if (item.error) googleError = item.error; }
+        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));
+        for (const item of inspections) { if (item.verdict && item.verdict !== "PASS") issues.push(`Google index status ${item.verdict}: ${item.url}`); if (item.error) googleError = item.error; }
