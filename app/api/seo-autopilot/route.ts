@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SITE_URL = (process.env.GSC_SITE_URL || "https://utilora-99y8.vercel.app/").replace(/\/$/, "/");
+const SITE_URL = process.env.GSC_SITE_URL || "https://utilora-99y8.vercel.app/";
 
 function authorized(request: NextRequest) {
   const header = request.headers.get("authorization") || "";
@@ -101,7 +101,7 @@ async function runAudit() {
   if (!sitemapResponse.ok) issues.push(`sitemap.xml returned HTTP ${sitemapResponse.status}`);
   const robots = robotsResponse.ok ? await robotsResponse.text() : "";
   const sitemap = sitemapResponse.ok ? await sitemapResponse.text() : "";
-  if (robots && /disallow:\s*\//i.test(robots)) issues.push("robots.txt contains a site-wide Disallow rule");
+  if (robots && /^\\s*disallow:\\s*\\/\\s*(?:#.*)?$/im.test(robots)) issues.push("robots.txt contains a site-wide Disallow rule");
   if (sitemap && !robots.toLowerCase().includes("sitemap:")) issues.push("robots.txt does not advertise the XML sitemap");
 
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1].trim()).filter((url) => {
@@ -113,7 +113,7 @@ async function runAudit() {
   const pages = await Promise.all(sample.map(async (url) => {
     try {
       const response = await fetch(url, { cache: "no-store", redirect: "follow" });
-      if (!response.ok) return { url, status: response.status, title: "", description: "", canonical: "", h1Count: 0, noindex: false, internalLinks: 0 };
+      if (!response.ok) { issues.push(`Page returned HTTP ${response.status}: ${url}`); return { url, status: response.status, title: "", description: "", canonical: "", h1Count: 0, noindex: false, internalLinks: 0 }; }
       const html = await response.text();
       const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, " ").trim() || "";
       const description = extractMeta(html, "description");
@@ -144,52 +144,9 @@ async function runAudit() {
     try {
       const token = await refreshGoogleToken();
       if (token) {
-        const results = await Promise.allSettled([
-          getSearchConsoleReport(token),
-          ...urls.slice(0, 10).map((url) => inspectUrl(token, url)),
-        ]);
-        if (results[0].status === "fulfilled") searchConsole = results[0].value;
-        else googleError = String(results[0].reason);
-        inspections = results.slice(1).filter((item): item is PromiseFulfilledResult<Awaited<ReturnType<typeof inspectUrl>>> => item.status === "fulfilled").map((item) => item.value);
-      }
-    } catch (error) {
-      googleError = error instanceof Error ? error.message : "Google integration failed";
-    }
-  }
-
-  return {
-    site: SITE_URL,
-    checkedAt: new Date().toISOString(),
-    sitemap: { status: sitemapResponse.status, urlsFound: urls.length },
-    robots: { status: robotsResponse.status, sitemapAdvertised: /sitemap:/i.test(robots), siteWideDisallow: /disallow:\s*\//i.test(robots) },
-    sampledPages: pages,
-    searchConsole,
-    inspections,
-    googleConfigured,
-    googleError,
-    issues,
-    summary: { pagesSampled: pages.length, issuesFound: issues.length, inspectedUrls: inspections.length },
-  };
-}
-
-export async function GET(request: NextRequest) {
-  if (!authorized(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  try {
-    const report = await runAudit();
-    console.log("UTILORA_SEO_AUTOPILOT", JSON.stringify(report));
-    return NextResponse.json(report);
-  } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "SEO audit failed" }, { status: 500 });
-  }
-}
-
-export async function POST(request: NextRequest) {
-  if (!authorized(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  try {
-    const report = await runAudit();
-    console.log("UTILORA_SEO_AUTOPILOT", JSON.stringify(report));
-    return NextResponse.json(report);
-  } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "SEO audit failed" }, { status: 500 });
-  }
-}
+        const analytics = await getSearchConsoleReport(token).catch((error) => {
+          googleError = error instanceof Error ? error.message : "Search Console report failed";
+          return null;
+        });
+        searchConsole = analytics;
+        inspections = await Promise.all(urls.slice(0, 10).map((url) => inspectUrl(token, url)));
