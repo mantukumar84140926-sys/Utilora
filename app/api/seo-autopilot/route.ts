@@ -109,7 +109,8 @@ async function runAudit() {
   });
   if (!urls.length) issues.push("No same-origin URLs were found in sitemap.xml");
 
-  const toolUrls = urls.filter((url) => new URL(url).pathname.startsWith("/tools/"));\n  const sample = [...urls.slice(0, 3), ...toolUrls.slice(0, 9)];
+  const toolUrls = urls.filter((url) => new URL(url).pathname.startsWith("/tools/"));
+  const sample = [...urls.slice(0, 3), ...toolUrls.slice(0, 9)];
   const pages = await Promise.all(sample.map(async (url) => {
     try {
       const response = await fetch(url, { cache: "no-store", redirect: "follow" });
