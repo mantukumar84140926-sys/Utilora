@@ -30,6 +30,34 @@ const toolIcons:Record<string,LucideIcon>={
 };
 function ToolIcon({slug}:{slug:string}){let Icon=toolIcons[slug];if(!Icon){if(/word|text|line|case|slug|hashtag/.test(slug))Icon=Type;else if(/json|xml|html|code|regex|binary|hex|unicode|base/.test(slug))Icon=Code2;else if(/image|jpg|pdf/.test(slug))Icon=ImageIcon;else if(/url|link/.test(slug))Icon=Link2;else if(/date|weekday|calendar|day/.test(slug))Icon=CalendarDays;else if(/time|clock|timer|duration/.test(slug))Icon=Clock;else if(/currency|profit|margin|interest|cost|price/.test(slug))Icon=Coins;else if(/tax|gst|vat|bill|tip|receipt/.test(slug))Icon=Receipt;else if(/ip-address|^ipv|network|subnet|mac-address/.test(slug))Icon=Network;else if(/color|rgb|hex/.test(slug))Icon=Palette;else if(/password|security/.test(slug))Icon=LockKeyhole;else if(/qr/.test(slug))Icon=QrCode;else if(/wifi/.test(slug))Icon=Wifi;else if(/random|coin|dice/.test(slug))Icon=Zap;else if(/unit|length|weight|volume|area|speed/.test(slug))Icon=Ruler;else Icon=Calculator;}return <Icon size={30} strokeWidth={1.8} aria-hidden="true"/>;}
 
+export const revalidate = 300;
+
+async function getPublishedInternalLinks(slug: string): Promise<Array<{ target_path: string; anchor_text: string }>> {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!base || !key) return [];
+  const query = new URLSearchParams({
+    select: "target_path,anchor_text",
+    source_path: "eq./tools/" + slug,
+    order: "published_at.desc",
+  });
+  try {
+    const response = await fetch(base + "/rest/v1/utilora_seo_published_internal_links?" + query.toString(), {
+      headers: { apikey: key, Authorization: "Bearer " + key },
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) return [];
+    const data = await response.json();
+    return Array.isArray(data) ? data.filter((item) =>
+      typeof item.target_path === "string" &&
+      item.target_path.startsWith("/tools/") &&
+      typeof item.anchor_text === "string"
+    ) : [];
+  } catch {
+    return [];
+  }
+}
+
 const tools = [
   { slug:"word-counter", name:"Word Counter", description:"Count words, characters, sentences and estimated reading time in text.", seoDescription:"Count words, characters and sentences online with Utilora’s free word counter. Check text length and estimated reading time in your browser.", category:"Text", example:"Paste an article, essay, email or social post to see its length at a glance.", steps:["Paste or type your text into the input area.","Review word, character and sentence counts.","Edit your text and watch the totals update."], guide:"Word counts can differ between apps because they may treat hyphens, apostrophes, symbols and languages differently. Use this counter as a consistent estimate while drafting essays, articles, reports, applications and social posts. Character totals are useful when a platform has a length limit, while estimated reading time is only a guide based on average reading speed. Always follow the counting rules of the publisher or form you are submitting to." },
   { slug:"case-converter", name:"Case Converter", description:"Change text to uppercase, lowercase, title case or sentence case.", category:"Text", example:"Convert headings, captions and copied text into a consistent writing style.", steps:["Paste the text you want to change.","Choose the output case.","Copy the converted text."], guide:"Choose a consistent text style before publishing headings, labels or social captions. Uppercase is useful for short labels, while sentence case is often easier to read in longer copy. Title case rules differ between style guides, so check important brand or publication requirements after converting. Keep the original text if the capitalization carries meaning, such as product codes or acronyms." },
@@ -306,6 +334,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!tool) notFound();
 
   const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
+  const publishedInternalLinks = await getPublishedInternalLinks(slug);
   const privacyAnswer = tool.slug === "currency-converter" ? "The amount is processed in your browser. Only the selected currency pair is sent to Frankfurter to retrieve a reference exchange rate." : tool.slug === "my-ip-address" ? "Selecting the lookup sends a request to ipify, which necessarily sees your public IP address. Utilora does not receive or store the address." : tool.slug === "text-to-speech" ? "Your text is passed to your browser or device speech engine. Voice availability and processing depend on that browser and device; do not use sensitive text." : "The current interactive utility is designed to process its input in your browser. Avoid entering sensitive information into any online tool.";
   const siteUrl = "https://utilora-99y8.vercel.app";
   const specificFaqs = toolFaqs[tool.slug] ?? [
@@ -402,6 +431,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         ))}
       </section>
       {related.length > 0 && <section className="mt-12 border-t border-slate-200 pt-8"><h2 className="font-display text-2xl font-bold">Related free tools</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{related.map((item) => <li key={item.slug}><Link className="text-green-700 font-semibold hover:underline" href={"/tools/" + item.slug}>{item.name} →</Link><p className="mt-1 text-sm text-slate-500">{item.description}</p></li>)}</ul></section>}
+      {publishedInternalLinks.length > 0 && <section className="mt-12 border-t border-slate-200 pt-8">
+        <h2 className="font-display text-2xl font-bold">Recommended tools</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-500">More useful tools selected for this topic.</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {publishedInternalLinks.filter((item) => item.target_path !== "/tools/" + slug).map((item) => (
+            <li key={item.target_path}>
+              <Link className="text-green-700 font-semibold hover:underline" href={item.target_path}>{item.anchor_text} →</Link>
+            </li>
+          ))}
+        </ul>
+      </section>}
       <p className="mt-12 border-t border-slate-200 pt-6 text-sm leading-6 text-slate-500">Utilora provides free online tools for everyday digital tasks. Created by Ritesh Editz. Verify important outputs independently.</p>
     </main>
   );
