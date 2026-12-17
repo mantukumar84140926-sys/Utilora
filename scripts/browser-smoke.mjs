@@ -23,29 +23,6 @@ try {
 
   checks.push(`Tool directory count: ${tools.length}/100`);
 
-  // Regression coverage: content headers inside category/tool pages must not inherit
-  // the fixed-height sticky navigation header styles.
-  await special("category-pages-mobile-layout-and-header-spacing", async () => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    for (const category of ["text", "developer", "calculator", "security", "everyday"]) {
-      await page.goto(`${baseURL}/categories/${category}`, { waitUntil: "domcontentloaded" });
-      const contentHeader = page.locator("main > header");
-      await contentHeader.waitFor({ state: "visible", timeout: 8000 });
-      const headerHeight = await contentHeader.evaluate(el => el.getBoundingClientRect().height);
-      if (headerHeight < 120) throw new Error(`${category} content header is clipped (${headerHeight}px)`);
-      const heading = page.locator("#category-tools-heading");
-      const intro = contentHeader.locator("p").last();
-      const [headingBox, introBox] = await Promise.all([heading.boundingBox(), intro.boundingBox()]);
-      if (!headingBox || !introBox || headingBox.y < introBox.y + introBox.height - 2) {
-        throw new Error(`${category} heading overlaps its introductory content`);
-      }
-      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)) {
-        throw new Error(`${category} category page overflows horizontally on mobile`);
-      }
-    }
-    await page.setViewportSize({ width: 1280, height: 900 });
-  });
-
   for (const tool of tools) {
     try {
       await page.goto(`${baseURL}/?tool=${encodeURIComponent(tool.slug)}#toolbox`, { waitUntil: "domcontentloaded" });
@@ -153,6 +130,29 @@ try {
       failures.push(`FUNCTION FAILED: ${name} (${String(error).slice(0, 240)})`);
     }
   };
+
+  // Regression coverage: content headers inside category/tool pages must not inherit
+  // the fixed-height sticky navigation header styles.
+  await special("category-pages-mobile-layout-and-header-spacing", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const category of ["text", "developer", "calculator", "security", "everyday"]) {
+      await page.goto(`${baseURL}/categories/${category}`, { waitUntil: "domcontentloaded" });
+      const contentHeader = page.locator("main > header");
+      await contentHeader.waitFor({ state: "visible", timeout: 8000 });
+      const headerHeight = await contentHeader.evaluate(el => el.getBoundingClientRect().height);
+      if (headerHeight < 120) throw new Error(`${category} content header is clipped (${headerHeight}px)`);
+      const heading = page.locator("#category-tools-heading");
+      const intro = contentHeader.locator("p").last();
+      const [headingBox, introBox] = await Promise.all([heading.boundingBox(), intro.boundingBox()]);
+      if (!headingBox || !introBox || headingBox.y < introBox.y + introBox.height - 2) {
+        throw new Error(`${category} heading overlaps its introductory content`);
+      }
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)) {
+        throw new Error(`${category} category page overflows horizontally on mobile`);
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+  });
   const openTool = async slug => {
     await page.goto(`${baseURL}/?tool=${slug}#toolbox`, { waitUntil: "domcontentloaded" });
     await page.locator("#toolbox h2").waitFor({ state: "visible", timeout: 8000 });
