@@ -33,7 +33,8 @@ export default function SeoApprovalsPage() {
     setBusy(true); setMessage("");
     try {
       if (email.trim().toLowerCase() !== ADMIN_EMAIL) throw new Error("This email is not on the admin allowlist.");
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+      const redirectUrl = `${window.location.origin}/admin`;
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectUrl)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
         body: JSON.stringify({ email: ADMIN_EMAIL, create_user: true }),
@@ -139,6 +140,16 @@ export default function SeoApprovalsPage() {
   }
 
   useEffect(() => {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const linkedToken = hash.get("access_token");
+    const tokenType = hash.get("token_type");
+    if (linkedToken && tokenType === "bearer") {
+      localStorage.setItem("utilora_admin_access_token", linkedToken);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setToken(linkedToken); setStep("dashboard");
+      void loadProposals(linkedToken); void loadSettings(linkedToken);
+      return;
+    }
     const saved = localStorage.getItem("utilora_admin_access_token");
     if (saved) { setToken(saved); setStep("dashboard"); void loadProposals(saved); void loadSettings(saved); }
   }, []);
