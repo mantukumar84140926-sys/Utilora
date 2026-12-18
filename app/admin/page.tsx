@@ -20,8 +20,7 @@ type Proposal = {
 
 export default function SeoApprovalsPage() {
   const [email, setEmail] = useState(ADMIN_EMAIL);
-  const [code, setCode] = useState("");
-  const [step, setStep] = useState<"login" | "verify" | "dashboard">("login");
+  const [step, setStep] = useState<"login" | "dashboard">("login");
   const [token, setToken] = useState("");
   const [items, setItems] = useState<Proposal[]>([]);
   const [message, setMessage] = useState("");
@@ -37,33 +36,14 @@ export default function SeoApprovalsPage() {
       const res = await fetch(`${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectUrl)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
-        body: JSON.stringify({ email: ADMIN_EMAIL, create_user: true }),
+        body: JSON.stringify({ email: ADMIN_EMAIL, create_user: false }),
       });
       if (!res.ok) throw new Error((await res.json()).msg || "Could not send sign-in code.");
-      setStep("verify"); setMessage("A one-time sign-in code has been sent. Check your email.");
+      setMessage("Magic link sent. Open the email on this device; it will return you directly to the admin dashboard.");
     } catch (e) { setMessage(e instanceof Error ? e.message : "Sign-in failed."); }
     finally { setBusy(false); }
   }
 
-  async function verifyCode() {
-    setBusy(true); setMessage("");
-    try {
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
-        body: JSON.stringify({ type: "email", email: ADMIN_EMAIL, token: code.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.access_token) throw new Error(data.msg || data.message || "Invalid or expired code.");
-      if ((data.user?.email || "").toLowerCase() !== ADMIN_EMAIL) throw new Error("This account is not authorized.");
-      setToken(data.access_token);
-      localStorage.setItem("utilora_admin_access_token", data.access_token);
-      setStep("dashboard");
-      await loadProposals(data.access_token);
-      await loadSettings(data.access_token);
-    } catch (e) { setMessage(e instanceof Error ? e.message : "Verification failed."); }
-    finally { setBusy(false); }
-  }
 
   async function loadProposals(accessToken = token) {
     setBusy(true); setMessage("");
@@ -140,18 +120,35 @@ export default function SeoApprovalsPage() {
   }
 
   useEffect(() => {
-    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const linkedToken = hash.get("access_token");
-    const tokenType = hash.get("token_type");
-    if (linkedToken && tokenType === "bearer") {
-      localStorage.setItem("utilora_admin_access_token", linkedToken);
-      window.history.replaceState({}, document.title, window.location.pathname);
-      setToken(linkedToken); setStep("dashboard");
-      void loadProposals(linkedToken); void loadSettings(linkedToken);
-      return;
+    async function restoreAdminSession() {
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const linkedToken = hash.get("access_token");
+      const saved = linkedToken || localStorage.getItem("utilora_admin_access_token");
+      if (!saved) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${saved}` },
+          cache: "no-store",
+        });
+        const user = await res.json();
+        if (!res.ok || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+          localStorage.removeItem("utilora_admin_access_token");
+          setMessage("This sign-in link is invalid or does not belong to the authorized admin.");
+          return;
+        }
+
+        localStorage.setItem("utilora_admin_access_token", saved);
+        if (linkedToken) window.history.replaceState({}, document.title, window.location.pathname);
+        setToken(saved);
+        setStep("dashboard");
+        await loadProposals(saved);
+        await loadSettings(saved);
+      } catch {
+        setMessage("Could not verify the sign-in session. Please request a fresh magic link.");
+      }
     }
-    const saved = localStorage.getItem("utilora_admin_access_token");
-    if (saved) { setToken(saved); setStep("dashboard"); void loadProposals(saved); void loadSettings(saved); }
+    void restoreAdminSession();
   }, []);
 
   function signOut() {
@@ -169,9 +166,11 @@ export default function SeoApprovalsPage() {
 
         {step !== "dashboard" ? (
           <section style={panel}>
-            <h2 style={{ marginTop: 0 }}>{step === "login" ? "Admin sign in" : "Verify your email"}</h2>
-            <p style={{ color: "#53627a", lineHeight: 1.6 }}>Only the approved admin email can access this page. Sign in with a one-time code sent to your inbox.</p>
-            {step === "login" ? <><label style={label}>Admin email</label><input value={email} onChange={(e) => setEmail(e.target.value)} type="email" style={field} autoComplete="email" /><button disabled={busy} onClick={requestCode} style={primary}>{busy ? "Sending…" : "Send sign-in code"}</button></> : <><label style={label}>6-digit email code</label><input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" style={field} placeholder="Enter the code from your email" /><button disabled={busy || code.trim().length < 6} onClick={verifyCode} style={primary}>{busy ? "Verifying…" : "Verify and open dashboard"}</button><button onClick={() => setStep("login")} style={secondary}>Back</button></>}
+            <h2 style={{ marginTop: 0 }}>Admin sign in</h2>
+            <p style={{ color: "#53627a", lineHeight: 1.6 }}>Only the authorized admin email can access this page. We will send a secure magic link that returns directly here after sign-in.</p>
+            <label style={label}>Admin email</label>
+            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" style={field} autoComplete="email" />
+            <button disabled={busy} onClick={requestCode} style={primary}>{busy ? "Sending…" : "Send admin magic link"}</button>
             {message && <p role="status" style={{ color: "#34445f", marginBottom: 0 }}>{message}</p>}
           </section>
         ) : (
