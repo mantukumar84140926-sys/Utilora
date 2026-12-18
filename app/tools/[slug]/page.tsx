@@ -287,16 +287,40 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const tool = tools.find((item) => item.slug === slug);
   if (!tool) return { title: "Tool not found | Utilora" };
-  const metaDescription = "seoDescription" in tool
+  const fallbackDescription = "seoDescription" in tool
     ? tool.seoDescription
     : tool.description.length <= 155
       ? tool.description
       : tool.description.slice(0, 152).replace(/\s+\S*$/, "") + "...";
+  let publishedOverride: { title?: string; description?: string } | null = null;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseAnonKey) {
+    try {
+      const query = new URLSearchParams({
+        select: "title,description",
+        page_path: "eq./tools/" + tool.slug,
+        limit: "1",
+      });
+      const response = await fetch(
+        supabaseUrl.replace(/\/$/, "") + "/rest/v1/utilora_seo_metadata_overrides?" + query.toString(),
+        { headers: { apikey: supabaseAnonKey, Authorization: "Bearer " + supabaseAnonKey }, cache: "no-store" },
+      );
+      if (response.ok) {
+        const rows = await response.json();
+        if (Array.isArray(rows) && rows.length === 1) publishedOverride = rows[0];
+      }
+    } catch {
+      // Keep the reviewed in-code metadata if the optional override service is unavailable.
+    }
+  }
+  const pageTitle = publishedOverride?.title || ("Free " + tool.name + " Online");
+  const metaDescription = publishedOverride?.description || fallbackDescription;
   return {
-    title: "Free " + tool.name + " Online",
+    title: pageTitle,
     description: metaDescription,
     alternates: { canonical: "/tools/" + tool.slug },
-    openGraph: { title: "Free " + tool.name + " Online | Utilora", description: metaDescription, type: "website" },
+    openGraph: { title: pageTitle + " | Utilora", description: metaDescription, type: "website" },
   };
 }
 
