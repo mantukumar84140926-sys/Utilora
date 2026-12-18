@@ -314,7 +314,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       // Keep the reviewed in-code metadata if the optional override service is unavailable.
     }
   }
-  const pageTitle = publishedOverride?.title || ("Free " + tool.name + " Online");
+  const fallbackTitle = "Free " + tool.name + (tool.name.toLowerCase().includes("online") ? "" : " Online");
+  const pageTitle = publishedOverride?.title || fallbackTitle;
   const metaDescription = publishedOverride?.description || fallbackDescription;
   return {
     title: pageTitle,
