@@ -322,6 +322,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: metaDescription,
     alternates: { canonical: "/tools/" + tool.slug },
     openGraph: { title: pageTitle + " | Utilora", description: metaDescription, type: "website" },
+    twitter: { card: "summary_large_image", title: pageTitle + " | Utilora", description: metaDescription },
   };
 }
 
