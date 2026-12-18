@@ -160,6 +160,7 @@ export default function SeoApprovalsPage() {
     <main style={{ minHeight: "100vh", background: "#f5f7fb", color: "#172033", padding: "32px 16px", fontFamily: "Arial, sans-serif" }}>
       <div style={{ maxWidth: 980, margin: "0 auto" }}>
         <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, marginBottom: 28 }}>
+          <a href="/admin/promotion" style={{ background: "#eef2f8", color: "#25334b", border: "1px solid #d9e0eb", borderRadius: 9, padding: "10px 14px", fontWeight: 700, textDecoration: "none" }}>Promotion Center</a>
           <div><p style={{ color: "#53627a", fontSize: 13, margin: 0 }}>UTILORA · SEO CONTROL CENTER</p><h1 style={{ fontSize: 28, margin: "8px 0" }}>SEO Approval Queue</h1><p style={{ color: "#53627a", margin: 0 }}>Review suggested internal links before taking action.</p></div>
           {step === "dashboard" && <button onClick={signOut} style={secondary}>Sign out</button>}
         </header>
