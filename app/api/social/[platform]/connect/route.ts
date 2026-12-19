@@ -43,6 +43,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ pl
     const cookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 600 };
     response.cookies.set("utilora_social_state_" + platform, state, cookieOptions);
     response.cookies.set("utilora_social_verifier_" + platform, verifier, cookieOptions);
+    response.cookies.set("utilora_admin_access_" + platform, accessToken, cookieOptions);
     return response;
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Could not start connection." }, { status: 500 });
