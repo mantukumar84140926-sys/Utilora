@@ -12,8 +12,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pla
   const returnedState = request.nextUrl.searchParams.get("state");
   const savedState = request.cookies.get("utilora_social_state_" + platform)?.value;
   const verifier = request.cookies.get("utilora_social_verifier_" + platform)?.value;
-  if (!code || !returnedState || !savedState || returnedState !== savedState || !verifier) return redirect("error=state");
+  const adminAccessToken = request.cookies.get("utilora_admin_access_" + platform)?.value;
+  if (!code || !returnedState || !savedState || returnedState !== savedState || !verifier || !adminAccessToken) return redirect("error=state");
   try {
+    if (!(await (await import("@/lib/social-oauth")).verifyAdmin(adminAccessToken))) return redirect("error=admin");
     const redirectUri = origin + "/api/social/" + platform + "/callback";
     let tokenResponse: Response;
     let scopes: string[];
@@ -58,6 +60,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pla
       accountId: String(account.id),
       accountName: String(account.username || account.name || account.id),
       accessToken: tokenData.access_token,
+      adminAccessToken,
       refreshToken: tokenData.refresh_token,
       expiresIn: tokenData.expires_in,
       scopes,
@@ -65,6 +68,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pla
     const response = redirect("connected=" + platform);
     response.cookies.delete("utilora_social_state_" + platform);
     response.cookies.delete("utilora_social_verifier_" + platform);
+    response.cookies.delete("utilora_admin_access_" + platform);
     return response;
   } catch {
     return redirect("error=connection");
