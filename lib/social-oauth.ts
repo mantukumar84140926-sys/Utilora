@@ -36,17 +36,18 @@ export async function saveSocialConnection(input: {
   accountId: string;
   accountName: string;
   accessToken: string;
+  adminAccessToken: string;
   refreshToken?: string;
   expiresIn?: number;
   scopes: string[];
 }) {
   const base = requireEnv("NEXT_PUBLIC_SUPABASE_URL");
-  const serviceKey = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
+  const anonKey = requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
   const response = await fetch(base + "/rest/v1/utilora_social_connections?on_conflict=platform", {
     method: "POST",
     headers: {
-      apikey: serviceKey,
-      Authorization: "Bearer " + serviceKey,
+      apikey: anonKey,
+      Authorization: "Bearer " + input.adminAccessToken,
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },
