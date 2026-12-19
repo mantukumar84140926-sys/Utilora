@@ -276,6 +276,32 @@ const toolFaqs: Record<string, { question: string; answer: string }[]> = {
     { question: "What number range is supported?", answer: "The converter accepts whole numbers from 0 to 999,999,999 and writes the result in English words." },
     { question: "Can I convert decimals or negative amounts?", answer: "No. The current tool is for whole numbers in its supported range; decimals, negative values and larger numbers are not accepted." },
   ],
+
+  "cron-expression-validator": [
+    { question: "What do the five cron fields mean?", answer: "The standard five fields are minute, hour, day of month, month and day of week, in that order. For example, */5 * * * * means every five minutes. Confirm the exact syntax supported by your scheduler before deploying a job." },
+    { question: "Does a valid expression guarantee the job runs at the expected local time?", answer: "No. The scheduler's timezone, daylight-saving rules and implementation affect execution time. Check the timezone configured in the service that will run the expression." },
+  ],
+  "dice-roller": [
+    { question: "Can I roll more than one die?", answer: "Yes. Enter the number of dice and the number of sides, such as 2, 6 for two six-sided dice. The tool displays individual results and their total." },
+    { question: "Are all sides equally likely?", answer: "The virtual roller is intended for casual games and demonstrations. Use a documented, independently verifiable random process when a result affects a regulated contest, prize or other high-stakes decision." },
+  ],
+  "line-difference-checker": [
+    { question: "How do I separate the two text blocks?", answer: "Paste the first block, put a line containing exactly three hyphens (---) between them, then paste the second block. The report shows lines found only on each side." },
+    { question: "Does it compare every character in a line?", answer: "The tool compares lines as text entries. It is useful for spotting added or removed lines, but it is not a character-by-character diff and may treat whitespace or punctuation changes as differences." },
+  ],
+  "online-stopwatch": [
+    { question: "Can I pause and resume without losing the elapsed time?", answer: "Yes. Pause stops the displayed elapsed time, and Start resumes timing from the saved value. Reset clears the elapsed time." },
+    { question: "Will the stopwatch keep accurate time if I switch apps?", answer: "Browser tabs and mobile operating systems can throttle background activity. For a critical measurement, keep the page active or use a dedicated timing device." },
+  ],
+  "random-list-picker": [
+    { question: "How should I format my list?", answer: "Enter one choice per line. Remove blank lines and check repeated entries if each option should have an equal chance of being selected." },
+    { question: "Can I pick a winner for an official contest?", answer: "Use this tool for casual choices and classroom activities. For a prize draw or official contest, use a documented selection process that meets the applicable rules and can be independently audited." },
+  ],
+  "sort-lines": [
+    { question: "Does the sorter keep each item on its own line?", answer: "Yes. Enter one item per line; the output keeps the entries on separate lines in case-insensitive alphabetical order." },
+    { question: "Does alphabetical sorting follow every language's dictionary rules?", answer: "Not necessarily. Accents, punctuation, numeric prefixes and non-Latin scripts can have locale-specific ordering rules. Review the result when language-specific collation matters." },
+  ],
+
 };
 
 
