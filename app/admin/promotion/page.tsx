@@ -177,7 +177,7 @@ export default function PromotionCenterPage() {
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <header style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", alignItems: "center", marginBottom: 22 }}>
           <div><p style={eyebrow}>UTILORA · GROWTH WORKSPACE</p><h1 style={heading}>Promotion Center</h1><p style={muted}>Create platform-specific content and manage a safe publishing queue.</p></div>
-          <a href="/admin" style={buttonLink}>SEO Control Center</a>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><a href="/admin/promotion/connections" style={buttonLink}>Connect X / Reddit</a><a href="/admin" style={buttonLink}>SEO Control Center</a></div>
         </header>
         <section style={grid}>
           {([["Drafts", counts.drafts], ["Ready queue", counts.ready], ["Published", counts.published], ["Tracked clicks", counts.clicks]] as const).map(([label, value]) =>
