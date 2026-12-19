@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   other: {
     monetag: "d29feb3973569bd00b97e61e60ad7e58",
   },
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: siteUrl,
