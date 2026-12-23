@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import DailyNotifications from "./DailyNotifications";
 import { ArrowRight, Search, Type, Code2, Calculator, ShieldCheck, Zap, FileText, Image as ImageIcon, LockKeyhole, X, Copy, Check, Globe2, Heart, CaseSensitive, FileJson, Binary, Link2, Percent, Scale, Wifi, QrCode, Timer, CalendarDays, Clock3, Palette, Regex, Fingerprint, Network, Coins, Receipt, Fuel, Ruler, Gauge, Database, ListOrdered, Volume2, Keyboard, Shuffle, Languages } from "lucide-react";
 
 type Tool = { name:string; description:string; category:string; icon:typeof Type; tag?:string };
@@ -241,6 +242,7 @@ export default function UtiloraApp({initialTool,workspaceOnly=false}:{initialToo
      <div className="hero-search"><Search size={20}/><input value={query} onChange={e=>{setQuery(e.target.value);setCategory("All tools")}} placeholder="What would you like to do today?" aria-label="Search tools"/><span className="search-shortcut">⌘ / Ctrl K</span></div>
      <nav aria-label="Quick access tools" className="hero-quick"><span>QUICK ACCESS</span><Link href="/tools/word-counter">Word count <ArrowRight size={12}/></Link><Link href="/tools/json-formatter">Format JSON <ArrowRight size={12}/></Link><Link href="/tools/password-generator">Password <ArrowRight size={12}/></Link><Link href="/tools/image-resizer">Image resizer <ArrowRight size={12}/></Link><Link href="/tools/gst-calculator">GST calculator <ArrowRight size={12}/></Link><Link href="/tools/line-counter">Line counter <ArrowRight size={12}/></Link><Link href="/tools/text-to-speech">Text to speech <ArrowRight size={12}/></Link><Link href="/tools/color-contrast-checker">Color contrast <ArrowRight size={12}/></Link></nav>
      <div className="hero-trust"><span><ShieldCheck size={16}/> Private by design</span><span><Zap size={16}/> Instant results</span><span><Globe2 size={16}/> Free to use</span></div>
+     <DailyNotifications/>
     </div>
     <div className="hero-art" aria-label="Illustration of the Utilora online tools workspace">
      <div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div>
